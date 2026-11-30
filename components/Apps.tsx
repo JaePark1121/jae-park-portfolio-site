@@ -142,8 +142,8 @@ const stages = [
       ko: "구조부터 맞추기 위한 흑백 레이아웃입니다. 홈 화면에 무엇을 둘지, 포럼은 어떻게 동작할지 먼저 정했습니다." },
     pages: [moms.lofiHome, moms.lofiForum] },
   { key: { en: "Mid fidelity", ko: "Mid-fi" },
-    note: { en: "Real photos and a calm, uplifting visual style, which is what our client wanted. There was no About page yet.",
-      ko: "실제 사진과 차분하고 따뜻한 분위기를 입혔습니다. 클라이언트가 원했던 느낌입니다. 이때는 아직 About 페이지가 없었습니다." },
+    note: { en: "Real photos and a calm, uplifting visual style, which is what the group's founder, Tina Ford, wanted. There was no About page yet.",
+      ko: "실제 사진과 차분하고 따뜻한 분위기를 입혔습니다. 모임을 만든 Tina Ford가 원했던 느낌입니다. 이때는 아직 About 페이지가 없었습니다." },
     pages: [moms.midfiHome, moms.midfiForum] },
   { key: { en: "High fidelity", ko: "Hi-fi" },
     note: { en: "The final design after user testing: a new About page, the mission moved up on the home page, and a clearer Create Post button.",
@@ -274,8 +274,8 @@ export function Moms() {
         <div className="mt-6 rounded-xl border border-line bg-white p-5 sm:p-6">
           <p className="flex items-center gap-2 text-sm font-semibold"><MessagesSquare size={16} className="shrink-0 text-accent" aria-hidden />{t("The About page took a conversation", "About 페이지는 대화 끝에 생겼습니다")}</p>
           <Prose className="mt-3 text-base">
-            <p>{t("Our client, Tina Ford, was clear from the start that she didn't want the site to feel like a donation page or like it was promoting the group. What mattered most to her was the resources.",
-              "클라이언트인 Tina Ford는 처음부터 사이트가 기부 페이지처럼 보이거나 단체를 홍보하는 느낌이 나지 않기를 바랐습니다. 무엇보다 중요한 건 지원 정보라고 했습니다.")}</p>
+            <p>{t("Tina Ford, who founded MOMS Group, was clear from the start that she didn't want the site to feel like a donation page or like it was promoting the group. What mattered most to her was the resources.",
+              "MOMS Group을 만든 Tina Ford는 처음부터 사이트가 기부 페이지처럼 보이거나 단체를 홍보하는 느낌이 나지 않기를 바랐습니다. 무엇보다 중요한 건 지원 정보라고 했습니다.")}</p>
             <p>{t("Then, in user testing, social workers told us an About page would make the site feel more credible. Both points were fair. As a team we talked it through, and explained to Tina that introducing the group's mission could build trust without taking attention away from the community. She agreed, and we added the About page you can see in the high-fidelity designs above.",
               "그런데 사용자 테스트에서 사회복지사분들이 About 페이지가 있으면 사이트가 더 믿음직해 보일 것 같다고 했습니다. 두 의견 모두 일리가 있었습니다. 팀에서 충분히 이야기를 나눈 뒤, 단체의 미션을 소개하는 것이 커뮤니티에서 시선을 빼앗지 않으면서도 신뢰를 줄 수 있다고 Tina에게 설명했습니다. Tina도 공감해 주었고, 그렇게 위의 Hi-fi 디자인에 보이는 About 페이지를 추가했습니다.")}</p>
           </Prose>

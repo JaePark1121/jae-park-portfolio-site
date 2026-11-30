@@ -25,8 +25,8 @@ const inputSteps = [
       ko: "재료공학 논문 초록을 붙여 넣은 화면입니다. 학생이 몇몇 용어에서 막히기 쉬운 글이죠. 파이프라인이 그런 핵심 용어를 골라, 글의 맥락에 맞춰 하나씩 설명합니다." } },
   { shot: proto.grade,
     title: { en: "Choose the grade level", ko: "학년 고르기" },
-    body: { en: "You can also choose a grade from 1 to 12, to say who the explanation is for.",
-      ko: "1학년부터 12학년까지, 누구를 위한 설명인지 학년도 고를 수 있습니다." } },
+    body: { en: "You also choose a grade from 1 to 12. The grade goes into the OpenAI prompt, so the explanation is written for that level.",
+      ko: "1학년부터 12학년까지 학년도 고를 수 있습니다. 선택한 학년이 OpenAI 프롬프트에 함께 들어가서, 그 학년 수준에 맞는 설명이 나옵니다." } },
 ];
 
 const outputs = [
@@ -34,8 +34,8 @@ const outputs = [
     body: { en: "Sometimes words are enough. You can always override what the pipeline picked. Here I switched photosynthesis back to a plain text explanation (option C), and Undo brings the diagram back.",
       ko: "말로 충분한 개념도 있습니다. 파이프라인이 고른 방식은 언제든 바꿀 수 있어요. 이 화면은 광합성을 일반 텍스트 설명(C)으로 바꾼 모습이고, Undo를 누르면 다시 다이어그램으로 돌아갑니다." } },
   { key: { en: "Image", ko: "이미지" }, icon: ImageIcon, shot: proto.image,
-    body: { en: "For the Grand Canyon, what it looks like is the whole point, so the pipeline chose an AI-generated image (A) and explained why.",
-      ko: "그랜드캐니언은 생김새 자체가 핵심이라, 파이프라인이 AI 생성 이미지(A)를 고르고 그 이유도 함께 보여 줍니다." } },
+    body: { en: "For the Grand Canyon, what it looks like is the whole point, so the pipeline chose an image (A) and explained why. The image is made with OpenAI's GPT-4o image generation.",
+      ko: "그랜드캐니언은 생김새 자체가 핵심이라, 파이프라인이 이미지(A)를 고르고 그 이유도 함께 보여 줍니다. 이미지는 OpenAI의 GPT-4o 이미지 생성으로 만듭니다." } },
   { key: { en: "Diagram", ko: "다이어그램" }, icon: Shapes, shot: proto.diagram,
     body: { en: "For photosynthesis, the pipeline chose a diagram (B) because the inputs, outputs and the reaction matter. Claude writes the diagram as LaTeX/TikZ code, and that code is rendered into the picture. The box on the left lets you ask for changes and regenerate.",
       ko: "광합성은 무엇이 들어가고 무엇이 나오는지, 어떤 반응인지가 중요해서 다이어그램(B)이 선택됐습니다. Claude가 다이어그램을 LaTeX/TikZ 코드로 작성하고, 그 코드를 렌더링해 그림으로 만듭니다. 왼쪽 입력창에서 수정을 요청하고 다시 생성할 수도 있습니다." } },
@@ -138,14 +138,14 @@ const pipeline: { actor: Actor; who: L<string>; title: L<string>; body: L<string
     title: { en: "Find the important terms", ko: "중요한 용어 찾기" },
     body: { en: "When an article comes in, it's stored and indexed for RAG (that part of QiMeta already existed), and OpenAI picks out the terms a student is likely to need help with.",
       ko: "글이 들어오면 RAG를 위해 저장되고 인덱싱됩니다(이 부분은 QiMeta에 원래 있던 기능입니다). 이때 OpenAI가 학생이 어려워할 만한 용어를 골라냅니다." } },
-  { actor: "pipeline", who: { en: "Article context", ko: "글의 맥락" },
-    title: { en: "Explain them in context", ko: "맥락에 맞게 설명하기" },
-    body: { en: "Each explanation is grounded in the article, so a term is explained the way that text actually uses it.",
-      ko: "설명은 글의 내용을 근거로 만들어집니다. 그래서 용어를 그 글에서 실제로 쓰인 의미대로 설명할 수 있습니다." } },
+  { actor: "openai", who: { en: "OpenAI", ko: "OpenAI" },
+    title: { en: "Explain them in context, at the right level", ko: "맥락과 학년에 맞게 설명하기" },
+    body: { en: "Each explanation is grounded in the article, so a term is explained the way that text actually uses it. The selected grade level is included in the OpenAI prompt, so the explanation is tailored to that grade.",
+      ko: "설명은 글의 내용을 근거로 만들어집니다. 그래서 용어를 그 글에서 실제로 쓰인 의미대로 설명할 수 있습니다. 선택한 학년도 OpenAI 프롬프트에 함께 들어가서, 설명이 그 학년 수준에 맞춰집니다." } },
   { actor: "pipeline", who: { en: "Pipeline", ko: "파이프라인" },
     title: { en: "Choose text, image or diagram", ko: "텍스트·이미지·다이어그램 중 고르기" },
-    body: { en: "The pipeline decides which representation fits the concept best and shows a short reason. The student can always switch it.",
-      ko: "파이프라인이 개념에 가장 잘 맞는 표현 방식을 고르고, 그렇게 고른 이유를 짧게 보여 줍니다. 학생은 언제든 다른 방식으로 바꿀 수 있습니다." } },
+    body: { en: "The pipeline decides which representation fits the concept best and shows a short reason. The student can always switch it. Images are made with OpenAI's GPT-4o image generation; diagrams take the path below.",
+      ko: "파이프라인이 개념에 가장 잘 맞는 표현 방식을 고르고, 그렇게 고른 이유를 짧게 보여 줍니다. 학생은 언제든 다른 방식으로 바꿀 수 있습니다. 이미지는 OpenAI의 GPT-4o 이미지 생성으로 만들고, 다이어그램은 아래 단계를 거칩니다." } },
   { actor: "openai", who: { en: "OpenAI", ko: "OpenAI" },
     title: { en: "Prepare instructions for the diagram", ko: "다이어그램 지시문 준비하기" },
     body: { en: "If a diagram is the right choice, OpenAI turns the concept and its context into instructions for Claude.",
@@ -243,7 +243,7 @@ function ConceptCanvas() {
                 <li>{t("Different models are good at different things, so I tested them and gave each one the job it did best.", "모델마다 잘하는 일이 다릅니다. 그래서 직접 테스트해 보고 각자 가장 잘하는 일을 맡겼습니다.")}</li>
                 <li>{t("Generated code can't be assumed to work. Treating errors as feedback made the diagrams much more resilient.", "생성된 코드가 항상 동작한다고 볼 수는 없습니다. 오류를 피드백으로 활용하니 다이어그램 생성이 훨씬 안정적이 됐습니다.")}</li>
               </ul>
-              <div className="mt-4 flex flex-wrap gap-1.5">{["OpenAI", "Claude", "LaTeX/TikZ", "RAG", "Python"].map((x) => <Tag key={x}>{x}</Tag>)}</div>
+              <div className="mt-4 flex flex-wrap gap-1.5">{["OpenAI", "GPT-4o image generation", "Claude", "LaTeX/TikZ", "RAG", "Python"].map((x) => <Tag key={x}>{x}</Tag>)}</div>
             </div>
           </div>
         </div>

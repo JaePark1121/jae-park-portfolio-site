@@ -25,7 +25,7 @@ export const proto = {
   grade: q("proto-3-grade", 1386, 892, "Grade level dropdown from Grade 1 to Grade 12"),
   diagram: q("proto-4-diagram", 1800, 1069, "Prototype output: a generated photosynthesis diagram next to the definition"),
   text: q("proto-5-text", 1090, 567, "Prototype output switched to a text explanation of photosynthesis"),
-  image: q("proto-6-image", 1461, 748, "Prototype output: an AI-generated image of the Grand Canyon with the definition and the reason for choosing an image"),
+  image: q("proto-6-image", 1461, 748, "Prototype output: an image of the Grand Canyon made with GPT-4o image generation with the definition and the reason for choosing an image"),
 };
 
 /** The same feature inside the actual QiMeta website. */
