@@ -1,63 +1,168 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Lightbulb } from "lucide-react";
-import { Section, Tag, Flow, Label, Status } from "./ui";
-import Lightbox, { ShotButton } from "./Lightbox";
-import { copy, shots } from "@/lib/content";
-import { useT } from "./Lang";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, Lightbulb, Maximize2 } from "lucide-react";
+import { Section, Tag, Flow, Label, Status, Prose, LaptopFrame, BrowserFrame, SourceLink } from "./ui";
+import Walkthrough from "./Walkthrough";
+import Lightbox from "./Lightbox";
+import { nlShots, moms, MOMS_REPO, NOTELEARNING_REPO, type Shot } from "@/lib/content";
+
+/* ---------- NoteLearning ---------- */
+
+const nlSteps = [
+  { title: "Sign in", shot: nlShots.signin, body: "Every student has their own account, so their notes stay theirs. I used Firebase Authentication for sign-up and login." },
+  { title: "Your notes", shot: nlShots.home, body: "The home screen lists your notebooks with their dates. Bookmark the important ones and they show up under the Bookmark tab. The mic button starts a new note." },
+  { title: "Organize with tabs", shot: nlShots.tab, body: "You can add your own tabs, for example one per subject, and move notebooks between them." },
+  { title: "Record the lesson", shot: nlShots.record, body: "I used Android's SpeechRecognizer API to turn speech into text as you go, so you don't have to type everything yourself." },
+  { title: "Fix the transcript", shot: nlShots.transcript, body: "Speech recognition isn't perfect, so I made the transcript editable before you save it." },
+  { title: "Get a summary", shot: nlShots.summary, body: "I integrated GPT-3.5 Turbo to turn a saved note into a shorter summary you can review later." },
+  { title: "Vocabulary list", shot: nlShots.vocab, body: "GPT-3.5 Turbo can also pull vocabulary out of a note into a list for review. This screenshot shows the list before any words were added." },
+];
 
 export function NoteLearning() {
-  const { t, lang } = useT(); const c = copy.nl;
-  const [i, setI] = useState(0); const [lb, setLb] = useState<number | null>(null);
-  const n = shots.nl.length; const s = shots.nl[i];
   return (
-    <Section id="notelearning" title={t(c.title)} sub={<span className="flex flex-wrap items-center gap-2"><Status kind="solo">{t({ en: "Built solo", ko: "단독 개발" })}</Status>{t(c.sub)}</span>}>
-      <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr]">
-        <div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div><Label>{t(c.problem)}</Label><p className="mt-2 text-ink/85">{t(c.problemText)}</p></div>
-            <div><Label>{t(c.solution)}</Label><p className="mt-2 text-ink/85">{t(c.solutionText)}</p></div>
-          </div>
-          <ul className="mt-6 grid grid-cols-1 gap-x-4 gap-y-1.5 text-sm text-mute sm:grid-cols-2">{c.features.map((f) => <li key={f.en} className="flex gap-2"><span className="text-accent">•</span>{t(f)}</li>)}</ul>
-          <div className="mt-7 rounded-xl border border-line bg-white p-5">
-            <Flow label={t(c.arch)} nodes={c.flow} />
-            <p className="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-ink/85"><span className="font-medium">{t(c.tech)}.</span> {t(c.techText)}</p>
-            <p className="mt-3 flex gap-2 rounded-md bg-wash p-3 text-sm leading-relaxed text-mute"><Lightbulb size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden />{t(c.lesson)}</p>
-          </div>
+    <Section id="notelearning" title="NoteLearning: an Android app I built for my own classes"
+      sub={<span className="flex flex-wrap items-center gap-2"><Status kind="solo">Built independently</Status>Android · June–November 2023</span>}>
+      <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+        <Prose>
+          <p>When I was in eleventh grade, my high school didn&apos;t use textbooks for some subjects, including English and Physics. Our teachers shared slideshows instead, but taking notes was still a big part of class. I often felt like I was spending more time writing things down than actually listening to what the teacher was saying.</p>
+          <p>That gave me an idea: what if an app could capture my notes automatically, so I could spend more time paying attention to the lesson?</p>
+          <p>I built NoteLearning for students at my school, and I ended up using it myself. It worked well for my own note-taking, and I shared it with a few friends. Unfortunately, the cost of running the AI features through API tokens made it hard to give it out more widely.</p>
+        </Prose>
+        <div className="self-start rounded-xl border border-line bg-white p-5">
+          <Label>How it&apos;s built</Label>
+          <p className="mt-2 text-sm leading-relaxed text-ink/85">I designed and wrote the whole app myself in Java on the Android SDK. There&apos;s no custom backend: the app talks directly to Firebase Authentication for accounts, Firebase Realtime Database for notes (stored under each user&apos;s ID), and the OpenAI API for summaries and vocabulary.</p>
+          <div className="mt-4"><Flow nodes={[{ t: "Record" }, { t: "SpeechRecognizer" }, { t: "Edit" }, { t: "GPT-3.5 Turbo" }, { t: "Firebase" }]} /></div>
+          <p className="mt-4 flex gap-2 rounded-md bg-wash p-3 text-sm leading-relaxed text-mute"><Lightbulb size={16} className="mt-0.5 shrink-0 text-accent" aria-hidden />Looking back: the app called OpenAI directly from the phone, which meant the API key lived inside the app. If I built it again, I&apos;d put that call behind a small server.</p>
           <div className="mt-4 flex flex-wrap gap-1.5">{["Java", "Android SDK", "Android SpeechRecognizer", "OpenAI GPT-3.5 Turbo", "Firebase Authentication", "Firebase Realtime Database"].map((x) => <Tag key={x}>{x}</Tag>)}</div>
-        </div>
-        <div className="flex flex-col items-center">
-          <button type="button" onClick={() => setLb(i)} aria-label={`${t(copy.ui.enlarge)}: ${s.alt[lang]}`} className="rounded-2xl border border-line bg-wash p-4 transition-shadow hover:shadow-md">
-            <Image src={s.src} alt={s.alt[lang]} width={s.w} height={s.h} sizes="240px" className="h-auto w-[220px]" />
-          </button>
-          <p className="mt-3 min-h-[2.5rem] max-w-xs text-center text-sm text-mute" aria-live="polite">{s.caption[lang]}</p>
-          <div className="mt-2 flex items-center gap-3">
-            <button type="button" aria-label={t(c.prev)} onClick={() => setI((i - 1 + n) % n)} className="rounded-full border border-line p-2 hover:border-accent"><ChevronLeft size={16} /></button>
-            {shots.nl.map((x, k) => <button type="button" key={x.src} aria-label={`${t(c.screen)} ${k + 1}`} aria-current={k === i} onClick={() => setI(k)} className="p-1"><span className={`block h-2 rounded-full transition-all ${k === i ? "w-6 bg-accent" : "w-2 bg-line"}`} /></button>)}
-            <button type="button" aria-label={t(c.next)} onClick={() => setI((i + 1) % n)} className="rounded-full border border-line p-2 hover:border-accent"><ChevronRight size={16} /></button>
-          </div>
+          {NOTELEARNING_REPO && <div className="mt-4"><SourceLink href={NOTELEARNING_REPO} /></div>}
         </div>
       </div>
-      <Lightbox shots={shots.nl} index={lb} onClose={() => setLb(null)} onIndex={(k) => { setLb(k); setI(k); }} />
+      <div className="mt-12">
+        <p className="text-lg font-semibold">Walk through the app</p>
+        <p className="mt-1 text-mute">Real screenshots from my phone. Tap a step or use Next.</p>
+        <div className="mt-4"><Walkthrough steps={nlSteps} kind="phone" ariaLabel="NoteLearning app walkthrough" /></div>
+      </div>
     </Section>
   );
 }
 
+/* ---------- MOMS Group ---------- */
+
+const stages = [
+  { key: "Low fidelity", note: "Black-and-white layouts so we could agree on structure first: what goes on the home page, and how the forum works.", pages: [moms.lofiHome, moms.lofiForum] },
+  { key: "Mid fidelity", note: "Real photos and a calm, uplifting visual style, which is what the group's founder wanted. There was no About page yet.", pages: [moms.midfiHome, moms.midfiForum] },
+  { key: "High fidelity", note: "The final design after user testing: a new About page, the mission moved up on the home page, and a clearer Create Post button.", pages: [moms.hifiHome, moms.hifiForum, moms.hifiAbout] },
+  { key: "Final website", note: "The website I coded from those designs, with HTML, CSS, JavaScript and Bootstrap. These are screenshots of the code in the GitHub repo, running in a browser.", pages: [moms.finalHome, moms.finalForum] },
+];
+const pageName = (s: Shot) => /forum/.test(s.src) ? "Forum" : /about/.test(s.src) ? "About" : "Home";
+
+function Fidelity() {
+  const [k, setK] = useState(0); const [p, setP] = useState(0); const [lb, setLb] = useState<number | null>(null);
+  const reduce = useReducedMotion();
+  const st = stages[k]; const page = st.pages[Math.min(p, st.pages.length - 1)];
+  return (
+    <div className="rounded-2xl border border-line bg-white/70 p-3 sm:p-5">
+      <div role="tablist" aria-label="Design stage" className="flex flex-wrap items-center gap-1 sm:gap-2">
+        {stages.map((s, i) => (
+          <div key={s.key} className="flex items-center">
+            <button type="button" role="tab" aria-selected={i === k} onClick={() => { setK(i); setP(0); }}
+              className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${i === k ? "bg-ink text-white" : "text-mute hover:bg-wash hover:text-ink"}`}>{s.key}</button>
+            {i < stages.length - 1 && <ArrowRight size={14} className="mx-0.5 text-mute" aria-hidden />}
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 text-sm leading-relaxed text-ink/85">{st.note}</p>
+      <div className="mt-3 flex gap-1.5">
+        {st.pages.map((s, i) => <button key={s.src} type="button" onClick={() => setP(i)} aria-pressed={i === p} className={`rounded-md border px-2.5 py-1 text-xs font-medium ${i === p ? "border-accent bg-accent/10 text-accent" : "border-line text-mute hover:text-ink"}`}>{pageName(s)}</button>)}
+      </div>
+      <div className="mx-auto mt-3 max-w-3xl">
+        <BrowserFrame label={`${st.key} · ${pageName(page)}`}>
+          <div className="relative max-h-[70vh] overflow-y-auto" tabIndex={0} aria-label={`${page.alt}. Scroll to see the whole page.`}>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={page.src} {...(reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.18 } })}>
+                <Image src={page.src} alt={page.alt} width={page.w} height={page.h} sizes="(min-width:800px) 768px, 100vw" className="h-auto w-full" />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </BrowserFrame>
+        <div className="mt-2 flex items-center justify-between text-xs text-mute">
+          <span>{page.h > page.w * 1.1 ? "Scroll inside the frame to see the full page." : " "}</span>
+          <button type="button" onClick={() => setLb(Math.min(p, st.pages.length - 1))} className="inline-flex items-center gap-1 text-accent hover:underline"><Maximize2 size={12} />Open larger</button>
+        </div>
+      </div>
+      <Lightbox shots={st.pages.map((s) => ({ ...s, caption: `${st.key}: ${pageName(s)}` }))} index={lb} onClose={() => setLb(null)} onIndex={(i) => { setLb(i); setP(i); }} />
+    </div>
+  );
+}
+
+const testing = [
+  { problem: "Users had trouble finding the button to create a post.", change: "We made Create Post more visible and moved it next to the forum search." },
+  { problem: "Social workers we tested with suggested an About page, so the site would feel more credible.", change: "We added an About page and made MOMS Group and its mission more prominent on the home page." },
+  { problem: "A separate “add resources to the website” feature confused people.", change: "We removed it and let people share resources through the forum instead." },
+];
+
 export function Moms() {
-  const { t, lang } = useT(); const c = copy.moms;
   const [lb, setLb] = useState<number | null>(null);
   return (
-    <Section id="moms" tone="wash" title={t(c.title)} sub={<span className="flex flex-wrap items-center gap-2"><Status kind="existing">{t({ en: "Team project", ko: "팀 프로젝트" })}</Status>{t(c.sub)}</span>}>
-      <p className="max-w-3xl leading-relaxed text-ink/85">{t(c.intro)}</p>
-      <p className="mt-4 max-w-3xl rounded-lg border border-line bg-white p-4 text-sm">{t(c.role)}</p>
-      <div className="mt-8 grid gap-8 lg:grid-cols-2">
-        <div className="overflow-hidden rounded-xl border border-line bg-white self-start"><table className="w-full text-left text-sm"><thead className="bg-wash text-xs text-mute"><tr><th className="p-3 font-medium">{t(c.found)}</th><th className="p-3 font-medium">{t(c.resp)}</th></tr></thead>
-          <tbody>{c.rows.map(([a, b]) => <tr key={a.en} className="border-t border-line align-top"><td className="p-3 text-mute">{t(a)}</td><td className="p-3">{t(b)}</td></tr>)}</tbody></table></div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">{shots.moms.map((s, k) => <figure key={s.src}><ShotButton shot={s} onOpen={() => setLb(k)} sizes="(min-width:1280px) 25vw, (min-width:640px) 50vw, 100vw" /><figcaption className="mt-2 text-xs text-mute">{s.caption[lang]}</figcaption></figure>)}</div>
+    <Section id="moms" tone="wash" title="MOMS Group: designing with users, then building it"
+      sub={<span className="flex flex-wrap items-center gap-2"><Status kind="existing">Team project</Status>Web · September–December 2024</span>}>
+      <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
+        <button type="button" onClick={() => setLb(0)} aria-label="Enlarge: the finished MOMS Group website" className="block">
+          <LaptopFrame><Image src={moms.finalHome.src} alt={moms.finalHome.alt} width={moms.finalHome.w} height={moms.finalHome.h} sizes="(min-width:1024px) 640px, 100vw" className="h-auto w-full" /></LaptopFrame>
+        </button>
+        <Prose>
+          <p>MOMS (Mothers of Murdered Sons) Group is a support group in Clairton, Pennsylvania, for and by mothers who have lost children to gun violence. For a university course, our team designed and built them a website with resources, a community forum and information about the group.</p>
+          <p>Most of the wireframe design was led by my teammate, who studied design. I worked closely with her throughout the process, sharing ideas, discussing improvements, and bringing feedback from user testing into our design discussions. I then took responsibility for implementing the website&apos;s frontend.</p>
+          {MOMS_REPO && <div className="pt-1"><SourceLink href={MOMS_REPO} /></div>}
+        </Prose>
       </div>
-      <p className="mt-6 text-xs text-mute">{t(c.note)}</p>
-      <Lightbox shots={shots.moms} index={lb} onClose={() => setLb(null)} onIndex={setLb} />
+
+      <div className="mt-16 grid items-start gap-8 lg:grid-cols-[1fr_1.3fr]">
+        <div>
+          <Label>Before designing anything</Label>
+          <p className="mt-2 text-lg font-semibold">We looked at what already existed</p>
+          <Prose className="mt-3 text-base">
+            <p>We wanted to know why the group needed its own site at all, so we compared existing resources on things like a community forum, resources sorted by state, and pages honoring each member&apos;s legacy. What we took away:</p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>Most lacked a space where mothers could ask their own questions and talk to each other.</li>
+              <li>They often felt impersonal and didn&apos;t honor individual stories.</li>
+              <li>Facebook wasn&apos;t really tailored to what MOMS Group needed.</li>
+              <li>Resources were too general for the group&apos;s specific situation.</li>
+            </ul>
+          </Prose>
+        </div>
+        <figure>
+          <button type="button" onClick={() => setLb(1)} aria-label={`Enlarge: ${moms.competitive.alt}`} className="block w-full overflow-hidden rounded-xl border border-line bg-white">
+            <Image src={moms.competitive.src} alt={moms.competitive.alt} width={moms.competitive.w} height={moms.competitive.h} sizes="(min-width:1024px) 640px, 100vw" className="h-auto w-full" />
+          </button>
+          <figcaption className="mt-2 text-xs text-mute">Our competitive analysis, from the team presentation.</figcaption>
+        </figure>
+      </div>
+
+      <div className="mt-16">
+        <Label>How the design evolved</Label>
+        <p className="mt-2 text-lg font-semibold">From sketches to a working website</p>
+        <p className="mt-1 max-w-3xl text-mute">This was a team effort: my teammate led the wireframes and I gave feedback along the way, then I built the final step. Click through each stage and switch pages.</p>
+        <div className="mt-5"><Fidelity /></div>
+      </div>
+
+      <div className="mt-16">
+        <Label>User testing</Label>
+        <p className="mt-2 text-lg font-semibold">What we heard, and what we changed</p>
+        <p className="mt-1 max-w-3xl text-mute">As a team, we ran eight user tests with people from different user groups. Everyone liked the calm, uplifting tone, and most actions felt clear. These three things didn&apos;t:</p>
+        <ol className="mt-5 space-y-3">
+          {testing.map((t, i) => (
+            <li key={i} className="grid gap-3 rounded-xl border border-line bg-white p-4 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:p-5">
+              <div><p className="text-xs font-medium text-mute">What we heard</p><p className="mt-1 text-ink/85">{t.problem}</p></div>
+              <ArrowRight className="hidden text-accent sm:block" aria-hidden />
+              <div><p className="text-xs font-medium text-accent">What we changed</p><p className="mt-1">{t.change}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <Lightbox shots={[{ ...moms.finalHome, caption: "The finished website" }, { ...moms.competitive, caption: "Competitive analysis" }]} index={lb} onClose={() => setLb(null)} onIndex={setLb} />
     </Section>
   );
 }

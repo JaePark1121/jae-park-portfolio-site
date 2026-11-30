@@ -1,158 +1,210 @@
 "use client";
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { Play, Pause, ShieldCheck, RotateCcw } from "lucide-react";
-import { Section, Status, Tag, Flow, Label } from "./ui";
-import Lightbox, { ShotButton } from "./Lightbox";
-import { copy, perf, shots } from "@/lib/content";
-import { useT } from "./Lang";
+import { useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowDown, ShieldCheck, Type, ImageIcon, Shapes, Maximize2 } from "lucide-react";
+import { Section, Status, Tag, Flow, Label, Prose, BrowserFrame } from "./ui";
+import Walkthrough from "./Walkthrough";
+import Lightbox from "./Lightbox";
+import { perf, proto, product, type Shot } from "@/lib/content";
 
-const combined = (r: (typeof perf)[number]) => +(r.upload + r.summary).toFixed(1);
-const afterRange = [Math.min(...perf.map(combined)), Math.max(...perf.map(combined))];
-const beforeRange = [Math.min(...perf.map((r) => r.before)), Math.max(...perf.map((r) => r.before))];
-const repStyle: Record<string, string> = {
-  text: "border-slate-300 bg-slate-100 text-slate-700",
-  image: "border-teal/40 bg-teal/10 text-teal",
-  diagram: "border-accent/40 bg-accent/10 text-accent",
-};
+/* ---------- Concept Canvas: my prototype ---------- */
 
-function Badges({ list }: { list: [string, { en: string; ko: string }][] }) {
-  const { t } = useT();
-  return <>{list.map(([k, l]) => <Status key={k} kind={k}>{t(l)}</Status>)}</>;
+const inputSteps = [
+  { title: "Start with a concept or a paragraph", shot: proto.start,
+    body: "This is the prototype I built on my own. You paste in a single concept or a whole paragraph, and pick who the explanation is for." },
+  { title: "Paste in an article", shot: proto.article,
+    body: "Here I pasted in a materials-science abstract, the kind of text where a student gets stuck on a few terms. The pipeline pulls out those key terms and explains each one in context." },
+  { title: "Choose the grade level", shot: proto.grade,
+    body: "Grades 1 through 12. A ninth grader and a twelfth grader need different explanations of the same idea, so the grade goes into every prompt." },
+];
+
+const outputs = [
+  { key: "Text", icon: Type, shot: proto.text,
+    body: "Sometimes words are enough. You can always override what the pipeline picked. Here I switched photosynthesis back to a plain text explanation (option C), and Undo brings the diagram back." },
+  { key: "Image", icon: ImageIcon, shot: proto.image,
+    body: "For the Grand Canyon, what it looks like is the whole point, so the pipeline chose an image (A) and explained why. The image itself is generated with DALL·E." },
+  { key: "Diagram", icon: Shapes, shot: proto.diagram,
+    body: "For photosynthesis, the pipeline chose a diagram (B) because the inputs, outputs and the reaction matter. Claude writes the diagram as LaTeX/TikZ code, and that code is compiled into the picture. The box on the left lets you ask for changes and regenerate." },
+] as const;
+
+function OutputSelector() {
+  const [k, setK] = useState(2); const [lb, setLb] = useState(false);
+  const reduce = useReducedMotion(); const o = outputs[k];
+  return (
+    <div className="rounded-2xl border border-line bg-wash/70 p-3 sm:p-5">
+      <div role="tablist" aria-label="Output type" className="grid grid-cols-3 gap-2 sm:gap-3">
+        {outputs.map((x, i) => {
+          const Icon = x.icon; const on = i === k;
+          return (
+            <button key={x.key} type="button" role="tab" id={`out-${x.key}`} aria-selected={on} aria-controls="out-panel" onClick={() => setK(i)}
+              className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 px-2 py-3 text-sm font-semibold transition-colors sm:flex-row sm:gap-2 sm:py-4 sm:text-base ${on ? "border-accent bg-white text-accent shadow-sm" : "border-transparent bg-white/60 text-mute hover:bg-white hover:text-ink"}`}>
+              <Icon size={20} aria-hidden />{x.key}
+            </button>
+          );
+        })}
+      </div>
+      <div id="out-panel" role="tabpanel" aria-labelledby={`out-${o.key}`} className="mt-4 grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <BrowserFrame label="My prototype">
+          <button type="button" onClick={() => setLb(true)} aria-label={`Enlarge: ${o.shot.alt}`} className="group relative block w-full">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={k} {...(reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.18 } })} className="relative aspect-[16/10] w-full">
+                <Image src={o.shot.src} alt={o.shot.alt} fill sizes="(min-width:1024px) 720px, 100vw" className="object-contain object-top" />
+              </motion.div>
+            </AnimatePresence>
+            <span className="absolute right-2 top-2 rounded-md bg-ink/70 p-1.5 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden><Maximize2 size={14} /></span>
+          </button>
+        </BrowserFrame>
+        <div>
+          <p className="text-lg font-semibold">{o.key}</p>
+          <p className="mt-2 leading-relaxed text-ink/85">{o.body}</p>
+        </div>
+      </div>
+      <Lightbox shots={[{ ...o.shot, caption: `${o.key} output in my prototype` }]} index={lb ? 0 : null} onClose={() => setLb(false)} onIndex={() => {}} />
+    </div>
+  );
 }
 
-function Overview() {
-  const { t } = useT(); const q = copy.qimeta;
+const productSteps = [
+  { title: "The QiMeta website", shot: product.dashboard,
+    body: "This is the actual QiMeta product, where students and teachers work with articles. I didn't build this platform. It already existed when I joined." },
+  { title: "Concept Canvas, inside QiMeta", shot: product.canvas,
+    body: "The same idea as my prototype: describe what you want explained and pick a grade level. It looks different because it was restyled to match the rest of QiMeta." },
+  { title: "It decides text is enough", shot: product.text,
+    body: "Asked to explain palinopsia, it gave a definition and said why words were enough here (option C)." },
+  { title: "Switching to a diagram", shot: product.generating,
+    body: "Clicking B (Diagram) starts diagram generation, with a progress bar while it runs." },
+  { title: "The finished diagram", shot: product.diagram,
+    body: "The generated diagram sits next to the definition, with the same box for asking for changes and regenerating." },
+];
+
+function Compare() {
+  const [lb, setLb] = useState<number | null>(null);
+  const pair: Shot[] = [{ ...proto.diagram, caption: "My prototype" }, { ...product.diagram, caption: "In the QiMeta product" }];
+  const card = (s: Shot, i: number, label: React.ReactNode) => (
+    <figure className="min-w-0 flex-1">
+      <figcaption className="mb-2">{label}</figcaption>
+      <BrowserFrame>
+        <button type="button" onClick={() => setLb(i)} aria-label={`Enlarge: ${s.alt}`} className="relative block aspect-[16/10] w-full">
+          <Image src={s.src} alt={s.alt} fill sizes="(min-width:768px) 45vw, 100vw" className="object-contain object-top" />
+        </button>
+      </BrowserFrame>
+    </figure>
+  );
   return (
-    <div className="mb-16">
-      <p className="mb-3 text-sm font-semibold">{t(q.tableTitle)}</p>
-      <div className="overflow-hidden rounded-xl border border-line bg-white">
-        <table className="w-full text-left text-sm">
-          <thead className="hidden bg-wash text-xs text-mute sm:table-header-group"><tr>{q.cols.map((c) => <th key={c.en} className="px-4 py-2.5 font-medium">{t(c)}</th>)}</tr></thead>
-          <tbody>
-            {q.rows.map((r) => (
-              <tr key={r.href} className="block border-t border-line px-4 py-3 first:border-t-0 sm:table-row sm:p-0 sm:first:border-t">
-                <td className="block font-semibold sm:table-cell sm:px-4 sm:py-3"><a href={r.href} className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">{t(r.w)}</a></td>
-                <td className="block text-mute sm:table-cell sm:px-4 sm:py-3">{t(r.r)}</td>
-                <td className="mt-1.5 block sm:mt-0 sm:table-cell sm:px-4 sm:py-3"><Status kind={r.s}>{t(r.sl)}</Status></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="mt-3 text-sm text-mute"><Status kind="existing">{t({ en: "Existing", ko: "기존 기능" })}</Status> <span className="ml-1">{t(q.existing)}</span></p>
+    <div className="flex flex-col items-stretch gap-3 md:flex-row md:items-center">
+      {card(pair[0], 0, <Status kind="solo">My prototype</Status>)}
+      <ArrowRight className="hidden shrink-0 text-mute md:block" aria-hidden /><ArrowDown className="mx-auto shrink-0 text-mute md:hidden" aria-hidden />
+      {card(pair[1], 1, <Status kind="integrated">Integrated into the QiMeta product</Status>)}
+      <Lightbox shots={pair} index={lb} onClose={() => setLb(null)} onIndex={setLb} />
     </div>
   );
 }
 
 function ConceptCanvas() {
-  const { t, lang } = useT(); const c = copy.canvas; const reduce = useReducedMotion();
-  const [step, setStep] = useState(0); const [play, setPlay] = useState(false);
-  const [lb, setLb] = useState<number | null>(null); const [rep, setRep] = useState(2);
-  const [loop, setLoop] = useState(0);
-  const steps = c.steps;
-  useEffect(() => { if (!play || reduce) return; const id = setInterval(() => setStep((s) => (s + 1) % steps.length), 2600); return () => clearInterval(id); }, [play, reduce, steps.length]);
-  useEffect(() => { if (step !== 3 || reduce) return; const id = setInterval(() => setLoop((l) => (l + 1) % 4), 1000); return () => clearInterval(id); }, [step, reduce]);
-  const r = c.reps[rep];
   return (
     <div id="concept-canvas" className="scroll-mt-20">
-      <div className="flex flex-wrap items-center gap-2"><h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{c.title}</h3><Badges list={c.badges} /></div>
-
-      <div className="mt-6 grid gap-6 md:grid-cols-3">
-        {[[c.problem, c.problemText], [c.built, c.builtText], [c.hard, c.hardText]].map(([h, d], i) => (
-          <div key={i} className={`rounded-xl border bg-white p-5 ${i === 2 ? "border-accent/40" : "border-line"}`}>
-            <Label>{t(h)}</Label><p className="mt-2 text-sm leading-relaxed text-ink/85">{t(d)}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.15fr]">
-        <div className="rounded-xl border border-line bg-white p-5">
-          <div className="flex items-center justify-between"><p className="text-sm font-semibold">{t(c.pipeline)}</p>
-            {!reduce && <button type="button" onClick={() => setPlay(!play)} aria-pressed={play} className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-accent hover:bg-accent/10">{play ? <Pause size={14} /> : <Play size={14} />}{t(play ? c.pause : c.play)}</button>}</div>
-          <ol className="mt-4 space-y-1">{steps.map((s, i) => (
-            <li key={i}><button type="button" onClick={() => { setStep(i); setPlay(false); }} aria-current={step === i ? "step" : undefined}
-              className={`relative w-full rounded-md px-3 py-2 text-left text-sm transition-colors ${step === i ? "bg-accent/10 font-medium text-accent" : "hover:bg-wash"}`}>
-              {step === i && <motion.span layoutId="stepbar" className="absolute inset-y-1 left-0 w-0.5 rounded bg-accent" />}{i + 1}. {t(s.t)}</button></li>))}</ol>
-          <p className="mt-4 min-h-[5rem] border-t border-line pt-4 text-sm leading-relaxed text-mute" aria-live="polite">{t(steps[step].d)}</p>
-          {step === 3 && <div className="mt-1">
-            <Flow label={t(c.loopLabel)} active={reduce ? undefined : loop} nodes={c.loop} />
-            <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-mute"><RotateCcw size={12} aria-hidden />{t({ en: "Repeats until the diagram compiles", ko: "컴파일에 성공할 때까지 반복" })}</p>
-          </div>}
-        </div>
-
-        <div className="rounded-xl border border-line bg-white p-5">
-          <p className="text-sm font-semibold">{t(c.repTitle)}</p>
-          <div role="tablist" aria-label={t(c.repTitle)} className="mt-3 flex flex-wrap gap-2">
-            {c.reps.map((x, i) => <button key={x.c} type="button" role="tab" id={`rep-${x.c}`} aria-controls="rep-panel" aria-selected={rep === i} onClick={() => setRep(i)}
-              className={`rounded-md border px-3 py-1.5 text-sm font-medium transition ${repStyle[x.c]} ${rep === i ? "ring-2 ring-current ring-offset-1" : "opacity-60 hover:opacity-100"}`}>{t(x.k)}</button>)}
-          </div>
-          <div id="rep-panel" role="tabpanel" aria-labelledby={`rep-${r.c}`}>
-            <p className="mt-3 text-sm text-mute"><span className="font-medium text-ink">{t(c.useWhen)}:</span> {t(r.d)}</p>
-            <div className="mt-4"><ShotButton shot={shots.qimeta[r.shot]} onOpen={() => setLb(r.shot)} sizes="(min-width:1024px) 34vw, 100vw" /></div>
-            <p className="mt-2 text-xs text-mute">{shots.qimeta[r.shot].caption[lang]}</p>
-          </div>
-        </div>
-      </div>
+      <div className="flex flex-wrap items-center gap-2"><h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">Concept Canvas</h3><Status kind="solo">Built independently</Status><Status kind="integrated">Integrated into QiMeta</Status></div>
 
       <div className="mt-10">
-        <div className="flex flex-wrap items-baseline justify-between gap-2"><p className="text-sm font-semibold">{t(c.evidence)}</p><p className="text-xs text-mute">{t(c.evidenceSub)}</p></div>
-        <figure className="mt-3"><ShotButton shot={shots.qimeta[0]} onOpen={() => setLb(0)} sizes="(min-width:1152px) 1100px, 100vw" /><figcaption className="mt-2 text-xs text-mute">{shots.qimeta[0].caption[lang]}</figcaption></figure>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          {[1, 2, 3, 4].map((k) => <figure key={k}><ShotButton shot={shots.qimeta[k]} onOpen={() => setLb(k)} crop sizes="(min-width:1152px) 550px, (min-width:640px) 50vw, 100vw" /><figcaption className="mt-2 text-xs text-mute">{shots.qimeta[k].caption[lang]}</figcaption></figure>)}
+        <Label>Part 1 · The prototype I built</Label>
+        <p className="mt-2 max-w-3xl text-ink/85">Click through the steps. These are screenshots of my own prototype, before it went into the product.</p>
+        <div className="mt-5"><Walkthrough steps={inputSteps} ariaLabel="Prototype input steps" frameLabel="My prototype" /></div>
+        <p className="mt-8 text-lg font-semibold">Then it picks how to explain each term</p>
+        <p className="mt-1 max-w-3xl text-ink/85">This is the part I cared about most. Each concept can come back as text, an image or a scientific diagram. Try all three:</p>
+        <div className="mt-4"><OutputSelector /></div>
+      </div>
+
+      <div className="mt-12 grid gap-8 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <p className="text-lg font-semibold">How it works under the hood</p>
+          <ul className="mt-3 space-y-3 text-ink/85">
+            <li><span className="font-medium text-ink">Terms, explanations and the format choice.</span> I used both OpenAI and Claude models to pull out key terms, write explanations at the right grade level, and decide between text, image and diagram, with a short reason the student can see.</li>
+            <li><span className="font-medium text-ink">Diagrams as code.</span> Claude (Opus) writes each diagram as LaTeX/TikZ, which is then compiled and rendered as an image. Code gives exact labels, arrows and equations, which is hard to get from an image model.</li>
+            <li><span className="font-medium text-ink">Self-healing when it breaks.</span> Generated TikZ doesn&apos;t always compile. When it fails, the error is caught and GPT corrects the code, which is compiled again.</li>
+            <li><span className="font-medium text-ink">Images and refinement.</span> When a picture of the real thing is better, it generates an image with DALL·E. For any result, the student can ask for changes (&ldquo;add labels&rdquo;) and regenerate.</li>
+          </ul>
+        </div>
+        <div className="rounded-xl border border-line bg-white p-5">
+          <Flow label="Diagram path" nodes={[{ t: "Claude (Opus)", d: "writes LaTeX/TikZ" }, { t: "Compile", d: "render the diagram" }, { t: "Error?", d: "caught automatically" }, { t: "GPT", d: "fixes the code, compile again" }]} />
+          <div className="mt-5 flex flex-wrap gap-1.5">{["OpenAI", "Claude (Opus)", "GPT", "DALL·E", "LaTeX/TikZ", "Python"].map((x) => <Tag key={x}>{x}</Tag>)}</div>
         </div>
       </div>
-      <div className="mt-6 flex flex-wrap gap-1.5">{["OpenAI", "Claude (Opus)", "LaTeX/TikZ", "AI image generation", "Self-healing compile loop"].map((x) => <Tag key={x}>{x}</Tag>)}</div>
-      <Lightbox shots={shots.qimeta} index={lb} onClose={() => setLb(null)} onIndex={setLb} />
+
+      <div className="mt-16">
+        <Label>Part 2 · What it became</Label>
+        <Prose className="mt-2">
+          <p>After I built the prototype, the company integrated this functionality into the actual QiMeta product, where it&apos;s called Concept Canvas. Here&apos;s the same kind of output, before and after:</p>
+        </Prose>
+        <div className="mt-5"><Compare /></div>
+        <p className="mt-10 text-lg font-semibold">Using it on the real QiMeta website</p>
+        <div className="mt-4"><Walkthrough steps={productSteps} ariaLabel="Concept Canvas in the QiMeta product" frameLabel="QiMeta" /></div>
+      </div>
     </div>
   );
 }
 
+/* ---------- PDF Chat ---------- */
+
+const combined = (r: (typeof perf)[number]) => +(r.upload + r.summary).toFixed(1);
+const afterRange = [Math.min(...perf.map(combined)), Math.max(...perf.map(combined))];
+const beforeRange = [Math.min(...perf.map((r) => r.before)), Math.max(...perf.map((r) => r.before))];
+
 function PdfChat() {
-  const { t } = useT(); const p = copy.pdf; const reduce = useReducedMotion();
+  const reduce = useReducedMotion();
   const [view, setView] = useState<"before" | "after">("after"); const [table, setTable] = useState(false);
   const max = 26;
   const bar = (w: number, d = 0) => (reduce ? { style: { width: `${w}%` } } : { initial: { width: 0 }, whileInView: { width: `${w}%` }, viewport: { once: true }, transition: { duration: 0.6, delay: d } });
   return (
     <div id="pdf-chat" className="scroll-mt-20">
-      <div className="flex flex-wrap items-center gap-2"><h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{p.title}</h3><Badges list={p.badges} /></div>
-      <p className="mt-3 max-w-3xl leading-relaxed text-ink/85">{t(p.intro)}</p>
+      <div className="flex flex-wrap items-center gap-2"><h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">PDF Chat</h3><Status kind="solo">Built independently</Status><Status kind="prototype">Prototype</Status></div>
+      <Prose className="mt-4">
+        <p>I also built a separate prototype from scratch: upload a PDF, get a summary, then ask questions about it. It uses Django, PostgreSQL, AWS S3 and the OpenAI Assistants API with File Search. It stayed a prototype and was never a generally available feature.</p>
+        <p>The first version was slow. Every upload went through the Django server on its way to S3, and in a load test with ten people at once, getting a summary took around 17 to 25 seconds end to end. So I reworked that path.</p>
+      </Prose>
 
       <div className="mt-6 rounded-xl border border-line bg-white p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-sm font-semibold">{t(p.arch)}</p>
-          <div className="flex rounded-md border border-line p-0.5 text-sm">{(["before", "after"] as const).map((v) => <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className={`rounded px-3 py-1 transition-colors ${view === v ? "bg-ink text-white" : "text-mute hover:text-ink"}`}>{t(p[v])}</button>)}</div></div>
+        <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-sm font-semibold">How a PDF moves through the system</p>
+          <div className="flex rounded-md border border-line p-0.5 text-sm">{(["before", "after"] as const).map((v) => <button key={v} type="button" onClick={() => setView(v)} aria-pressed={view === v} className={`rounded px-3 py-1 transition-colors ${view === v ? "bg-ink text-white" : "text-mute hover:text-ink"}`}>{v === "before" ? "First version" : "After my changes"}</button>)}</div></div>
         <div className="mt-5 space-y-5">
-          {view === "before" ? <Flow nodes={p.beforeFlow} /> : <>
-            <Flow label={t(p.upload)} nodes={p.uploadFlow} />
-            <div className="grid gap-5 lg:grid-cols-2"><Flow label={t(p.summary)} nodes={p.summaryFlow} /><Flow label={t(p.qa)} nodes={p.qaFlow} /></div></>}
+          {view === "before" ? <Flow nodes={[{ t: "Browser", d: "uploads PDF" }, { t: "Django", d: "file passes through the server" }, { t: "Amazon S3", d: "stores file" }, { t: "Django", d: "fetches it for parsing" }, { t: "pdfplumber", d: "text extraction" }, { t: "LLM", d: "summary" }]} /> : <>
+            <Flow label="1 · Upload" nodes={[{ t: "Browser", d: "asks for an upload URL" }, { t: "Django", d: "issues a presigned POST" }, { t: "Amazon S3", d: "browser uploads directly" }, { t: "Django", d: "browser tells it the upload finished" }, { t: "PostgreSQL + Assistant thread", d: "metadata saved, thread created" }]} />
+            <div className="grid gap-5 lg:grid-cols-2">
+              <Flow label="2 · Fast summary" nodes={[{ t: "Amazon S3", d: "PDF retrieved" }, { t: "PyMuPDF", d: "text extraction" }, { t: "GPT-4o", d: "summary" }]} />
+              <Flow label="3 · Questions" nodes={[{ t: "Assistants API", d: "one thread per document" }, { t: "File Search", d: "retrieval" }, { t: "Answer", d: "grounded in the PDF" }]} />
+            </div></>}
         </div>
-        <p className={`mt-5 rounded-md p-3 text-sm leading-relaxed ${view === "before" ? "bg-amber-50 text-amber-900" : "bg-accent/5 text-ink/85"}`}>{t(view === "before" ? p.beforeNote : p.afterNote)}</p>
+        <p className={`mt-5 rounded-md p-3 text-sm leading-relaxed ${view === "before" ? "bg-amber-50 text-amber-900" : "bg-accent/5 text-ink/85"}`}>
+          {view === "before"
+            ? "The whole file traveled through Django before it reached S3, so the web server was doing the heavy lifting on every upload."
+            : "Now the file never touches Django. The browser uploads straight to S3 with a presigned POST, then sends Django an HTTP request saying it's done. Django saves the metadata and creates the Assistant thread. For the summary, a separate fast path retrieves the PDF from S3, extracts the text with PyMuPDF (replacing pdfplumber), and sends it to GPT-4o."}
+        </p>
       </div>
 
       <div id="pdf-chat-performance" className="mt-6 scroll-mt-20 rounded-xl border border-line bg-white p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm font-semibold">{t(p.perfTitle)}</p>
-          <button type="button" onClick={() => setTable(!table)} aria-pressed={table} className="rounded-md px-2 py-1 text-sm text-accent hover:bg-accent/10">{t(table ? p.showChart : p.showTable)}</button></div>
+        <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm font-semibold">Locust load test · 10 concurrent users · mean seconds</p>
+          <button type="button" onClick={() => setTable(!table)} aria-pressed={table} className="rounded-md px-2 py-1 text-sm text-accent hover:bg-accent/10">{table ? "Show chart" : "Show table"}</button></div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-lg bg-wash p-4"><p className="text-xs text-mute">{t(p.beforeLabel)}</p><p className="mt-1 text-3xl font-semibold tracking-tight text-ink/70">{beforeRange[0].toFixed(1)}–{beforeRange[1].toFixed(1)}s</p></div>
-          <div className="rounded-lg bg-accent/5 p-4"><p className="text-xs text-mute">{t(p.afterLabel)}</p><p className="mt-1 text-3xl font-semibold tracking-tight text-accent">{afterRange[0].toFixed(1)}–{afterRange[1].toFixed(1)}s</p></div>
+          <div className="rounded-lg bg-wash p-4"><p className="text-xs text-mute">Before: end-to-end</p><p className="mt-1 text-3xl font-semibold tracking-tight text-ink/70">{beforeRange[0].toFixed(1)}–{beforeRange[1].toFixed(1)}s</p></div>
+          <div className="rounded-lg bg-accent/5 p-4"><p className="text-xs text-mute">After: upload + summary</p><p className="mt-1 text-3xl font-semibold tracking-tight text-accent">{afterRange[0].toFixed(1)}–{afterRange[1].toFixed(1)}s</p></div>
         </div>
         {table ? (
-          <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[480px] text-left text-sm tabular-nums"><caption className="sr-only">{t(p.perfTitle)}</caption>
-            <thead className="text-xs text-mute"><tr>{p.th.map((h) => <th key={h.en} className="py-2 pr-4 font-medium">{t(h)}</th>)}</tr></thead>
+          <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[480px] text-left text-sm tabular-nums"><caption className="sr-only">Locust load test results by PDF page count</caption>
+            <thead className="text-xs text-mute"><tr>{["PDF pages", "Before (end-to-end)", "After: upload", "After: summary", "After: combined"].map((h) => <th key={h} className="py-2 pr-4 font-medium">{h}</th>)}</tr></thead>
             <tbody>{perf.map((r) => <tr key={r.pages} className="border-t border-line"><td className="py-2">{r.pages}</td><td>{r.before.toFixed(1)}s</td><td>{r.upload.toFixed(1)}s</td><td>{r.summary.toFixed(1)}s</td><td className="font-medium">{combined(r).toFixed(1)}s</td></tr>)}</tbody></table></div>
         ) : (
-          <div className="mt-5 space-y-4" role="img" aria-label={t(p.chartAria)}>
+          <div className="mt-5 space-y-4" role="img" aria-label="Bar chart comparing end-to-end latency before the changes with upload and summary times after, for 3 to 21 page PDFs">
             {perf.map((r) => (
               <div key={r.pages} className="grid grid-cols-[3.75rem_1fr] items-center gap-3 text-xs tabular-nums">
-                <span className="text-mute">{r.pages} {t(p.pages)}</span>
+                <span className="text-mute">{r.pages} pages</span>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2"><motion.div {...bar((r.before / max) * 100)} className="h-3 rounded-sm bg-slate-300" /><span className="shrink-0">{r.before.toFixed(1)}s</span></div>
                   <div className="flex items-center gap-2"><motion.div {...bar((combined(r) / max) * 100, 0.1)} className="flex h-3 overflow-hidden rounded-sm"><span className="bg-teal" style={{ width: `${(r.upload / combined(r)) * 100}%` }} /><span className="flex-1 bg-accent" /></motion.div><span className="shrink-0">{r.upload.toFixed(1)} + {r.summary.toFixed(1)}s</span></div>
                 </div>
               </div>))}
-            <p className="flex flex-wrap gap-4 text-xs text-mute"><span><i className="mr-1 inline-block h-2 w-2 bg-slate-300" />{t(p.beforeLabel)}</span><span><i className="mr-1 inline-block h-2 w-2 bg-teal" />{t(p.afterUp)}</span><span><i className="mr-1 inline-block h-2 w-2 bg-accent" />{t(p.afterSum)}</span></p>
+            <p className="flex flex-wrap gap-4 text-xs text-mute"><span><i className="mr-1 inline-block h-2 w-2 bg-slate-300" />Before: end-to-end</span><span><i className="mr-1 inline-block h-2 w-2 bg-teal" />After: upload</span><span><i className="mr-1 inline-block h-2 w-2 bg-accent" />After: summary</span></p>
           </div>)}
-        <p className="mt-5 rounded-md bg-wash p-3 text-xs leading-relaxed text-mute">{t(p.caveat)}</p>
+        <p className="mt-5 rounded-md bg-wash p-3 text-xs leading-relaxed text-mute">A caveat: the before numbers are end-to-end, while the after numbers are upload and summary measured separately. Because I didn&apos;t measure them the same way, I treat this as a rough comparison rather than an exact percentage improvement.</p>
       </div>
       <div className="mt-4 flex flex-wrap gap-1.5">{["Django", "PostgreSQL", "AWS S3 (presigned POST)", "OpenAI Assistants API", "File Search", "GPT-4o", "PyMuPDF", "Locust"].map((x) => <Tag key={x}>{x}</Tag>)}</div>
     </div>
@@ -160,28 +212,34 @@ function PdfChat() {
 }
 
 function TeacherStudent() {
-  const { t } = useT(); const s = copy.ts;
   return (
     <div id="teacher-student" className="scroll-mt-20">
-      <div className="flex flex-wrap items-center gap-2"><h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{t(s.title)}</h3><Status kind="prototype">{t(s.badge)}</Status></div>
-      <p className="mt-2 max-w-3xl text-ink/85">{t(s.intro)}</p>
+      <div className="flex flex-wrap items-center gap-2"><h3 className="text-xl font-semibold tracking-tight sm:text-2xl">Teacher–student backend</h3><Status kind="prototype">Prototype</Status></div>
+      <p className="mt-2 max-w-3xl text-ink/85">Separately, I designed and implemented a backend prototype for a version of the platform with organizations, teachers and students, using Django, PostgreSQL and django-allauth.</p>
       <div className="mt-5 grid gap-6 rounded-xl border border-line bg-white p-5 lg:grid-cols-[1.4fr_1fr]">
-        <Flow label={t(s.model)} nodes={s.flow} />
-        <div><p className="mb-2 text-xs font-medium text-mute">{t(s.did)}</p>
-          <ul className="list-disc space-y-1 pl-5 text-sm text-ink/85">{s.items.map((x) => <li key={x.en}>{t(x)}</li>)}</ul></div>
+        <Flow label="Data model" nodes={[{ t: "Organization" }, { t: "Teacher" }, { t: "Class" }, { t: "Student" }, { t: "Article" }, { t: "Reading session" }, { t: "Test / score" }]} />
+        <div><p className="mb-2 text-xs font-medium text-mute">What I implemented</p>
+          <ul className="list-disc space-y-1 pl-5 text-sm text-ink/85">
+            <li>Sign-in and role-based navigation for teachers and students</li>
+            <li>Data scoped to each organization, with ownership checks</li>
+            <li>Class management and teacher/student dashboards</li>
+            <li>Reading and assessment reports</li>
+            <li>CSV gradebook import and export</li>
+          </ul></div>
       </div>
-      <div className="mt-4 flex flex-wrap gap-1.5">{["Django", "PostgreSQL", "django-allauth"].map((x) => <Tag key={x}>{x}</Tag>)}</div>
     </div>
   );
 }
 
 export default function QiMeta() {
-  const { t } = useT(); const q = copy.qimeta;
   return (
-    <Section id="qimeta" tone="wash" title={t(q.title)} sub={t(q.sub)}>
-      <Overview />
-      <div className="space-y-24"><ConceptCanvas /><PdfChat /><TeacherStudent /></div>
-      <p className="mt-16 flex gap-2 rounded-lg border border-line bg-white p-4 text-sm text-mute"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />{t(q.confidential)}</p>
+    <Section id="qimeta" tone="wash" title="QiMeta: helping students see hard concepts" sub="Software Engineering Summer Associate · May–September 2025">
+      <Prose>
+        <p>QiMeta is an AI reading platform for students. When a student hits a hard term in an article, QiMeta explains it using the article&apos;s context. That feature, and the RAG behind it, already existed before I joined.</p>
+        <p>I kept noticing that text isn&apos;t always enough. Try explaining photosynthesis or the Pythagorean theorem without a picture. I wanted to make difficult concepts easier to understand, so I built a pipeline that could turn them into explanations, images and scientific diagrams. The company later integrated it into the real product.</p>
+      </Prose>
+      <div className="mt-14 space-y-24"><ConceptCanvas /><PdfChat /><TeacherStudent /></div>
+      <p className="mt-16 flex gap-2 rounded-lg border border-line bg-white p-4 text-sm text-mute"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />I&apos;ve kept some implementation details general out of respect for company confidentiality. Everything I describe as my own work is work I did myself during the internship.</p>
     </Section>
   );
 }

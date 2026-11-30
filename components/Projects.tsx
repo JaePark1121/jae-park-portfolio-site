@@ -1,36 +1,48 @@
 "use client";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { Section, Tag } from "./ui";
-import { copy, shots } from "@/lib/content";
-import { useT } from "./Lang";
+import { Section, Tag, BrowserFrame, PhoneFrame, LaptopFrame } from "./ui";
+import { product, nlShots, moms } from "@/lib/content";
 
-const shotFor = { qimeta: shots.qimeta[0], notelearning: shots.nl[0], moms: shots.moms[0] } as const;
+const items = [
+  { id: "qimeta", name: "QiMeta", kind: "AI internship · 2025", desc: "A pipeline that explains hard concepts with text, images or diagrams, now part of the QiMeta product. Plus a PDF chat prototype I made faster.", tech: ["Python", "Django", "OpenAI", "Claude", "LaTeX/TikZ", "AWS S3"] },
+  { id: "notelearning", name: "NoteLearning", kind: "Android app · 2023", desc: "An app I built in high school to record, transcribe and summarize lectures, so I could listen instead of just writing.", tech: ["Java", "Android", "GPT-3.5 Turbo", "Firebase"] },
+  { id: "moms", name: "MOMS Group", kind: "Team website · 2024", desc: "A website for a support group, shaped by user testing. My teammate led the design and I built the front-end.", tech: ["HTML", "CSS", "JavaScript", "Bootstrap", "Figma"] },
+] as const;
+
+function Preview({ id }: { id: (typeof items)[number]["id"] }) {
+  if (id === "qimeta") return (
+    <BrowserFrame className="w-full">
+      <Image src={product.diagram.src} alt={product.diagram.alt} width={product.diagram.w} height={product.diagram.h} sizes="(min-width:768px) 30vw, 90vw" className="h-auto w-full" />
+    </BrowserFrame>
+  );
+  if (id === "notelearning") return (
+    <div className="flex h-full items-end justify-center gap-3">
+      <PhoneFrame className="w-[34%] max-w-[130px]"><Image src={nlShots.home.src} alt={nlShots.home.alt} width={360} height={880} sizes="130px" className="h-auto w-full" /></PhoneFrame>
+      <PhoneFrame className="w-[34%] max-w-[130px] -mb-0"><Image src={nlShots.record.src} alt={nlShots.record.alt} width={360} height={880} sizes="130px" className="h-auto w-full" /></PhoneFrame>
+    </div>
+  );
+  return <LaptopFrame className="w-full"><Image src={moms.finalHome.src} alt={moms.finalHome.alt} width={moms.finalHome.w} height={moms.finalHome.h} sizes="(min-width:768px) 30vw, 90vw" className="h-auto w-full" /></LaptopFrame>;
+}
 
 export default function Projects() {
-  const { t, lang } = useT(); const c = copy.projects;
   return (
-    <Section id="projects" title={t(c.title)} sub={t(c.sub)}>
-      <div className="grid gap-6 md:grid-cols-2">
-        {c.items.map((p) => {
-          const s = shotFor[p.id]; const big = "big" in p && p.big;
-          return (
-            <a key={p.id} href={`#${p.id}`} className={`group flex flex-col overflow-hidden rounded-xl border border-line bg-white transition-shadow hover:shadow-md ${big ? "md:col-span-2 md:flex-row" : ""}`}>
-              <div className={`flex items-center justify-center bg-wash p-4 ${big ? "md:w-3/5" : "h-56"}`}>
-                <Image src={s.src} alt={s.alt[lang]} width={s.w} height={s.h} sizes={big ? "(min-width:768px) 40vw, 100vw" : "(min-width:768px) 30vw, 100vw"}
-                  className={`rounded-md border border-line ${big ? "h-auto w-full" : "h-full w-auto object-contain"}`} />
-              </div>
-              <div className="flex flex-1 flex-col p-6">
-                <p className="text-xs text-mute">{t(p.kind)}</p>
-                <h3 className="mt-1 text-2xl font-semibold tracking-tight">{p.name}</h3>
-                <p className="mt-2 text-sm text-mute">{t(p.desc)}</p>
-                <p className="mt-4 text-sm"><span className="font-medium">{t(p.role)}</span> · {t(p.period)}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5">{p.tech.map((x) => <Tag key={x}>{x}</Tag>)}</div>
-                <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-accent">{t(c.view)} <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span>
-              </div>
-            </a>
-          );
-        })}
+    <Section id="projects" title="Three projects" sub="Each one shows a different side of what I like building. Pick one to jump to its story.">
+      <div className="grid gap-6 md:grid-cols-3">
+        {items.map((p) => (
+          <a key={p.id} href={`#${p.id}`} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-white transition-shadow hover:shadow-md">
+            <div className="flex h-60 items-center justify-center overflow-hidden bg-wash px-5 pt-5">
+              <div className={`w-full ${p.id === "notelearning" ? "h-full overflow-hidden pt-1" : ""}`}><Preview id={p.id} /></div>
+            </div>
+            <div className="flex flex-1 flex-col p-5">
+              <p className="text-xs text-mute">{p.kind}</p>
+              <h3 className="mt-1 text-xl font-semibold tracking-tight">{p.name}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-mute">{p.desc}</p>
+              <div className="mt-4 flex flex-wrap gap-1.5">{p.tech.map((x) => <Tag key={x}>{x}</Tag>)}</div>
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-accent">Read the story <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span>
+            </div>
+          </a>
+        ))}
       </div>
     </Section>
   );
