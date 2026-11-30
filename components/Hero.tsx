@@ -6,9 +6,9 @@ import { GITHUB, LINKEDIN, RESUME, NAME } from "@/lib/content";
 const btn = "inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-colors";
 const things = [
   { href: "#qimeta", label: "AI and backend", title: "QiMeta internship",
-    d: "I built Concept Canvas, a pipeline that turns hard concepts into text, images or scientific diagrams. It ended up in the real QiMeta product. I also built a PDF chat prototype and reworked its upload path to make it faster." },
+    d: "I built a pipeline that explains hard concepts with text, images or scientific diagrams. QiMeta integrated it into the product as Concept Canvas. I also built two prototypes: PDF Chat and a teacher–student backend." },
   { href: "#notelearning", label: "An app of my own", title: "NoteLearning",
-    d: "In high school I built an Android app that transcribes a lecture as it happens and summarizes it with GPT-3.5. I used it for my own classes." },
+    d: "In high school I built an Android app that transcribes a lecture as it happens and summarizes it with GPT-3.5 Turbo. I used it for my own classes." },
   { href: "#moms", label: "Front-end, with a team", title: "MOMS Group",
     d: "A website for a support group of mothers who lost children to gun violence. My teammate led the design; I worked on it with her and built the front-end." },
 ];

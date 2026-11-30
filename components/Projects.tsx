@@ -5,8 +5,8 @@ import { Section, Tag, BrowserFrame, PhoneFrame, LaptopFrame } from "./ui";
 import { product, nlShots, moms } from "@/lib/content";
 
 const items = [
-  { id: "qimeta", name: "QiMeta", kind: "AI internship · 2025", desc: "A pipeline that explains hard concepts with text, images or diagrams, now part of the QiMeta product. Plus a PDF chat prototype I made faster.", tech: ["Python", "Django", "OpenAI", "Claude", "LaTeX/TikZ", "AWS S3"] },
-  { id: "notelearning", name: "NoteLearning", kind: "Android app · 2023", desc: "An app I built in high school to record, transcribe and summarize lectures, so I could listen instead of just writing.", tech: ["Java", "Android", "GPT-3.5 Turbo", "Firebase"] },
+  { id: "qimeta", name: "QiMeta", kind: "AI internship · 2025", desc: "One internship, three pieces of work: Concept Canvas (now in the product), a PDF Chat prototype, and a teacher–student backend prototype.", tech: ["OpenAI", "Claude", "LaTeX/TikZ", "Django", "PostgreSQL", "AWS S3"] },
+  { id: "notelearning", name: "NoteLearning", kind: "Android app · 2023", desc: "An app I built in high school to record, transcribe and summarize lectures, so I could listen instead of just writing.", tech: ["Java", "Android", "GPT-3.5 Turbo", "Firebase Authentication", "Firebase Realtime Database"] },
   { id: "moms", name: "MOMS Group", kind: "Team website · 2024", desc: "A website for a support group, shaped by user testing. My teammate led the design and I built the front-end.", tech: ["HTML", "CSS", "JavaScript", "Bootstrap", "Figma"] },
 ] as const;
 
