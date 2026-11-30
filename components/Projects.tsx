@@ -3,11 +3,21 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Section, Tag, BrowserFrame, PhoneFrame, LaptopFrame } from "./ui";
 import { product, nlShots, moms } from "@/lib/content";
+import { useT } from "@/lib/i18n";
 
 const items = [
-  { id: "qimeta", name: "QiMeta", kind: "AI internship · 2025", desc: "One internship, three pieces of work: Concept Canvas (now in the product), a PDF Chat prototype, and a teacher–student backend prototype.", tech: ["OpenAI", "Claude", "LaTeX/TikZ", "Django", "PostgreSQL", "AWS S3"] },
-  { id: "notelearning", name: "NoteLearning", kind: "Android app · 2023", desc: "An app I built in high school to record, transcribe and summarize lectures, so I could listen instead of just writing.", tech: ["Java", "Android", "GPT-3.5 Turbo", "Firebase Authentication", "Firebase Realtime Database"] },
-  { id: "moms", name: "MOMS Group", kind: "Team website · 2024", desc: "A website for a support group, shaped by user testing. My teammate led the design and I built the front-end.", tech: ["HTML", "CSS", "JavaScript", "Bootstrap", "Figma"] },
+  { id: "qimeta", name: "QiMeta", kind: { en: "AI internship · 2025", ko: "AI 인턴십 · 2025" },
+    desc: { en: "One internship, three pieces of work: Concept Canvas (now in the product), a PDF Chat prototype, and a teacher–student backend prototype.",
+      ko: "한 인턴십에서 맡은 세 가지 작업입니다. 실제 서비스에 들어간 Concept Canvas, 그리고 PDF Chat과 교사–학생 백엔드 프로토타입." },
+    tech: ["OpenAI", "Claude", "LaTeX/TikZ", "Django", "PostgreSQL", "AWS S3"] },
+  { id: "notelearning", name: "NoteLearning", kind: { en: "Android app · 2023", ko: "Android 앱 · 2023" },
+    desc: { en: "An app I built in high school to record, transcribe and summarize lectures, so I could listen instead of just writing.",
+      ko: "고등학생 때 받아 적기보다 수업을 듣고 싶어서 만든 앱입니다. 수업을 녹음해 텍스트로 옮기고 요약해 줍니다." },
+    tech: ["Java", "Android", "GPT-3.5 Turbo", "Firebase Authentication", "Firebase Realtime Database"] },
+  { id: "moms", name: "MOMS Group", kind: { en: "Team website · 2024", ko: "팀 웹사이트 · 2024" },
+    desc: { en: "A website for a support group, shaped by user testing. My teammate led the design and I built the front-end.",
+      ko: "사용자 테스트를 거치며 다듬은 지원 모임 웹사이트입니다. 디자인은 팀원이 주도했고, 프론트엔드는 제가 구현했습니다." },
+    tech: ["HTML", "CSS", "JavaScript", "Bootstrap", "Figma"] },
 ] as const;
 
 function Preview({ id }: { id: (typeof items)[number]["id"] }) {
@@ -26,8 +36,9 @@ function Preview({ id }: { id: (typeof items)[number]["id"] }) {
 }
 
 export default function Projects() {
+  const { t, p: pick } = useT();
   return (
-    <Section id="projects" title="Three projects" sub="Each one shows a different side of what I like building. Pick one to jump to its story.">
+    <Section id="projects" title={t("Three projects", "세 가지 프로젝트")} sub={t("Each one shows a different side of what I like building. Pick one to jump to its story.", "프로젝트마다 제가 좋아하는 일의 다른 면이 담겨 있습니다. 궁금한 프로젝트를 눌러 보세요.")}>
       <div className="grid gap-6 md:grid-cols-3">
         {items.map((p) => (
           <a key={p.id} href={`#${p.id}`} className="group flex flex-col overflow-hidden rounded-xl border border-line bg-white transition-shadow hover:shadow-md">
@@ -35,11 +46,11 @@ export default function Projects() {
               <div className={`w-full ${p.id === "notelearning" ? "h-full overflow-hidden pt-1" : ""}`}><Preview id={p.id} /></div>
             </div>
             <div className="flex flex-1 flex-col p-5">
-              <p className="text-xs text-mute">{p.kind}</p>
+              <p className="text-xs text-mute">{pick(p.kind)}</p>
               <h3 className="mt-1 text-xl font-semibold tracking-tight">{p.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-mute">{p.desc}</p>
+              <p className="mt-2 text-sm leading-relaxed text-mute">{pick(p.desc)}</p>
               <div className="mt-4 flex flex-wrap gap-1.5">{p.tech.map((x) => <Tag key={x}>{x}</Tag>)}</div>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-accent">Read the story <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span>
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-accent">{t("Read the story", "자세히 보기")} <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" /></span>
             </div>
           </a>
         ))}

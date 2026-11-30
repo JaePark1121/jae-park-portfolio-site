@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import type { Shot } from "@/lib/content";
 import Lightbox from "./Lightbox";
 import { BrowserFrame, PhoneFrame } from "./ui";
+import { useT } from "@/lib/i18n";
 
 export type Step = { title: string; body: React.ReactNode; shot: Shot };
 
@@ -15,13 +16,13 @@ export type Step = { title: string; body: React.ReactNode; shot: Shot };
  */
 export default function Walkthrough({ steps, kind = "desktop", frameLabel, ariaLabel }: { steps: Step[]; kind?: "desktop" | "phone"; frameLabel?: string; ariaLabel: string }) {
   const [i, setI] = useState(0); const [lb, setLb] = useState<number | null>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion(); const { t } = useT();
   const n = steps.length; const s = steps[i];
   const go = (k: number) => setI((k + n) % n);
   const fade = reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.18 } };
 
   const shot = (
-    <button type="button" onClick={() => setLb(i)} aria-label={`Enlarge: ${s.shot.alt}`} className="group relative block w-full">
+    <button type="button" onClick={() => setLb(i)} aria-label={`${t("Enlarge", "크게 보기")}: ${s.shot.alt}`} className="group relative block w-full">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={i} {...fade} className={`relative w-full ${kind === "phone" ? "aspect-[720/1760]" : "aspect-[16/10]"}`}>
           <Image src={s.shot.src} alt={s.shot.alt} fill sizes={kind === "phone" ? "300px" : "(min-width:1024px) 720px, 100vw"} className={kind === "phone" ? "object-cover" : "object-contain object-top"} />
@@ -33,16 +34,16 @@ export default function Walkthrough({ steps, kind = "desktop", frameLabel, ariaL
 
   const controls = (
     <div className="flex items-center justify-between gap-3">
-      <button type="button" onClick={() => go(i - 1)} className="inline-flex items-center gap-1 rounded-md border border-line bg-white px-3 py-1.5 text-sm hover:border-accent"><ChevronLeft size={15} />Back</button>
-      <span className="text-xs text-mute tabular-nums">Step {i + 1} of {n}</span>
-      <button type="button" onClick={() => go(i + 1)} className="inline-flex items-center gap-1 rounded-md bg-ink px-3 py-1.5 text-sm text-white hover:bg-ink/90">Next<ChevronRight size={15} /></button>
+      <button type="button" onClick={() => go(i - 1)} className="inline-flex items-center gap-1 rounded-md border border-line bg-white px-3 py-1.5 text-sm hover:border-accent"><ChevronLeft size={15} />{t("Back", "이전")}</button>
+      <span className="text-xs text-mute tabular-nums">{t(`Step ${i + 1} of ${n}`, `${n}단계 중 ${i + 1}단계`)}</span>
+      <button type="button" onClick={() => go(i + 1)} className="inline-flex items-center gap-1 rounded-md bg-ink px-3 py-1.5 text-sm text-white hover:bg-ink/90">{t("Next", "다음")}<ChevronRight size={15} /></button>
     </div>
   );
 
   const list = (
     <ol className="space-y-1" aria-label={ariaLabel}>
       {steps.map((x, k) => (
-        <li key={x.title}>
+        <li key={k}>
           <button type="button" onClick={() => setI(k)} aria-current={k === i ? "step" : undefined}
             className={`flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${k === i ? "bg-white shadow-sm ring-1 ring-line" : "hover:bg-white/60"}`}>
             <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${k === i ? "bg-accent text-white" : "bg-line text-mute"}`}>{k + 1}</span>

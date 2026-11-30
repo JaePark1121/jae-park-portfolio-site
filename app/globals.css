@@ -1,9 +1,14 @@
 @tailwind base; @tailwind components; @tailwind utilities;
 
-html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+/* overflow-anchor off: the language switch keeps the reader in place itself (lib/i18n.tsx), the same way in every browser. */
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; overflow-anchor: none; }
 body {
   background: #fbfcfe; color: #0b1b33; -webkit-font-smoothing: antialiased;
   font-family: var(--font-inter), system-ui, sans-serif;
+}
+:lang(ko) body, html[lang="ko"] body {
+  font-family: var(--font-inter), "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
 }
 :focus-visible { outline: 2px solid #2f5bea; outline-offset: 2px; border-radius: 4px; }
 

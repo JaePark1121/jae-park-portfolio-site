@@ -25,8 +25,12 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
 
   const setLang = useCallback((l: Lang) => {
     if (typeof document !== "undefined" && window.scrollY > 0) {
-      const el = document.elementFromPoint(window.innerWidth / 2, 96);
-      if (el) anchor.current = { el, top: el.getBoundingClientRect().top };
+      // The first text block or heading just below the sticky nav: its position depends on everything above it.
+      const els = document.querySelectorAll("main h2, main h3, main p, main li, main figure, footer h2");
+      for (const el of Array.from(els)) {
+        const top = el.getBoundingClientRect().top;
+        if (top >= 64) { anchor.current = { el, top }; break; }
+      }
     }
     set(l);
     try { localStorage.setItem(KEY, l); } catch {}
