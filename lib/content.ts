@@ -10,9 +10,8 @@ export const GITHUB = env(process.env.NEXT_PUBLIC_GITHUB_URL, "https://github.co
 export const LINKEDIN = env(process.env.NEXT_PUBLIC_LINKEDIN_URL, "https://www.linkedin.com/in/jae-park-365359348/")!;
 export const RESUME = env(process.env.NEXT_PUBLIC_RESUME_URL, "/resume.pdf")!;
 export const MOMS_REPO = env(process.env.NEXT_PUBLIC_MOMS_REPO_URL, "https://github.com/JaePark1121/MOMS-Website");
-// TODO(Jae): add the NoteLearning repo URL once the public repo no longer contains the old OpenAI key
-// (in its current code or its history). The "View source" link stays hidden while this is null.
-export const NOTELEARNING_REPO = env(process.env.NEXT_PUBLIC_NOTELEARNING_REPO_URL, null);
+// Added at Jae's request (2026-12-01). The old OpenAI key in that repo has been revoked.
+export const NOTELEARNING_REPO = env(process.env.NEXT_PUBLIC_NOTELEARNING_REPO_URL, "https://github.com/JaePark1121/notelearning");
 
 export const NAME = "Jaeyoung (Jae) Park";
 

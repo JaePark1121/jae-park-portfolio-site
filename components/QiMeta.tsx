@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowDown, ArrowLeft, ArrowUp, ShieldCheck, Type, ImageIcon, Shapes, Maximize2, ChevronDown, RotateCcw } from "lucide-react";
+import { ArrowRight, ArrowDown, ShieldCheck, Type, ImageIcon, Shapes, Maximize2, ChevronDown, RotateCcw } from "lucide-react";
 import { Section, Status, Tag, Flow, Label, Prose, BrowserFrame } from "./ui";
 import Walkthrough from "./Walkthrough";
 import Lightbox from "./Lightbox";
@@ -194,21 +194,31 @@ function Pipeline() {
 
 function HealingLoop() {
   const { t } = useT();
-  const node = (n: string, d: string, c: string) => <div className={`rounded-md border px-3 py-2 text-sm ${c}`}><div className="font-medium">{n}</div><div className="text-xs opacity-80">{d}</div></div>;
+  const node = (n: string, d: string, c: string) => <div className={`mx-auto w-full max-w-[16rem] rounded-md border px-3 py-2 text-center text-sm ${c}`}><div className="font-medium">{n}</div><div className="text-xs opacity-80">{d}</div></div>;
+  const down = <ArrowDown size={16} className="mx-auto my-1.5 text-mute" aria-hidden />;
   return (
     <div className="rounded-xl border border-line bg-white p-5">
       <p className="text-sm font-semibold">{t("The self-healing loop I designed", "제가 설계한 self-healing 루프")}</p>
-      <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-        {node("Claude", t("writes or revises the TikZ", "TikZ 작성 또는 수정"), actorStyle.claude)}
-        <ArrowRight size={14} className="text-mute" aria-hidden />
-        {node(t("Render", "렌더링"), t("LaTeX rendering library", "LaTeX 렌더링 라이브러리"), actorStyle.render)}
-        <span className="flex justify-center text-xs text-mute"><ArrowUp size={14} className="mr-1 shrink-0" aria-hidden />{t("back to Claude", "다시 Claude로")}</span>
-        <span />
-        <span className="flex justify-center text-xs text-mute"><ArrowDown size={14} className="mr-1 shrink-0" aria-hidden />{t("rendering fails", "렌더링 실패")}</span>
-        <span className="col-span-2 flex items-center justify-end gap-1 text-right text-xs text-mute"><ArrowLeft size={14} className="shrink-0" aria-hidden />{t("explains the problem", "문제를 설명")}</span>
-        {node("OpenAI", t("interprets the error", "오류 해석"), actorStyle.openai)}
+      <div className="mt-4">
+        {node("Claude", t("generates LaTeX/TikZ code", "LaTeX/TikZ 코드 생성"), actorStyle.claude)}
+        {down}
+        {node(t("LaTeX rendering library", "LaTeX 렌더링 라이브러리"), t("attempts to render the diagram", "다이어그램 렌더링 시도"), actorStyle.render)}
+        {down}
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 text-center">
+            <span className="inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800">{t("Success", "성공")}</span>
+            <p className="mt-2 text-sm font-medium">{t("Diagram delivered", "다이어그램 전달")}</p>
+          </div>
+          <div className="rounded-lg border border-orange-200 bg-orange-50/60 p-3 text-center">
+            <span className="inline-block rounded-full bg-orange-100 px-2 py-0.5 text-xs font-semibold text-orange-800">{t("Error", "오류")}</span>
+            <p className="mt-2 text-sm font-medium">{t("OpenAI interprets the error", "OpenAI가 오류 해석")}</p>
+            <ArrowDown size={14} className="mx-auto my-1 text-mute" aria-hidden />
+            <p className="text-sm font-medium">{t("Claude revises the code", "Claude가 코드 수정")}</p>
+            <p className="mt-2 flex items-center justify-center gap-1 text-xs text-orange-800"><RotateCcw size={12} className="shrink-0" aria-hidden />{t("back to rendering", "다시 렌더링으로")}</p>
+          </div>
+        </div>
       </div>
-      <p className="mt-3 text-xs text-mute">{t("If it renders, the diagram goes to the student. If not, the error guides the next revision.", "렌더링에 성공하면 다이어그램이 학생에게 보이고, 실패하면 그 오류가 다음 수정의 방향이 됩니다.")}</p>
+      <p className="mt-3 text-xs text-mute">{t("After a revision, the error path returns to the rendering step.", "코드를 고친 뒤에는 다시 렌더링 단계로 돌아갑니다.")}</p>
     </div>
   );
 }
