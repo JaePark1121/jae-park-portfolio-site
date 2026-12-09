@@ -314,7 +314,7 @@
 
   <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6mm; margin-top:4.5mm">
     <div class="steps">
-      <div class="step"><span class="c">1</span><div><p class="h">Find important terms <span class="who oai">OpenAI</span></p><p class="b">When an article is added, it's stored and indexed for RAG, and OpenAI picks out the terms a student will probably need help with.</p></div></div>
+      <div class="step"><span class="c">1</span><div><p class="h">Find important terms <span class="who oai">OpenAI</span></p><p class="b">When an article is added, it's stored and indexed for RAG, and OpenAI identifies the important terms in the article.</p></div></div>
       <div class="step"><span class="c">2</span><div><p class="h">Explain them in context <span class="who oai">OpenAI</span></p><p class="b">Each explanation is based on how the article uses the term. The selected grade level is part of the prompt.</p></div></div>
       <div class="step"><span class="c">3</span><div><p class="h">Choose text, image or diagram <span class="who pl">Pipeline</span></p><p class="b">The pipeline picks the representation that fits the concept and gives a short reason. Images come from GPT-4o image generation.</p></div></div>
       <div class="step"><span class="c">4</span><div><p class="h">Prepare diagram instructions <span class="who oai">OpenAI</span></p><p class="b">If a diagram fits, OpenAI turns the concept and its context into instructions for Claude.</p></div></div>
@@ -471,7 +471,7 @@
     </div>
     <figure><div class="phone"><img src="../public/images/nl/5-transcript.jpg" alt="Editable transcript"></div><figcaption class="cap"><b>5 Edit.</b> Recognition isn't perfect, so the transcript is editable.</figcaption></figure>
     <figure><div class="phone"><img src="../public/images/nl/6-summary.jpg" alt="AI summary"></div><figcaption class="cap"><b>6 Summary.</b> GPT-3.5 Turbo turns a saved note into a short summary.</figcaption></figure>
-    <figure><div class="phone"><img src="../public/images/nl/7-vocab.jpg" alt="Vocabulary list screen"></div><figcaption class="cap"><b>7 Vocabulary.</b> Words from a note go into a list (shown before any were added).</figcaption></figure>
+    <figure><div class="phone"><img src="../public/images/nl/7-vocab.jpg" alt="My Vocab List screen with saved words and definitions"></div><figcaption class="cap"><b>7 Vocabulary.</b> Words from a note go into a list with their definitions.</figcaption></figure>
     <div class="small" style="grid-column: span 2">
       <p class="stage" style="margin-bottom:1mm">How it's built</p>
       <p>I wrote the whole app in Java with the Android SDK and AndroidX. There's no custom backend server: the app talks directly to Firebase Authentication, Firebase Realtime Database and the OpenAI Chat Completions API.</p>

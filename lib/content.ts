@@ -46,7 +46,7 @@ export const nlShots = {
   record: nl("4-record", "Recording screen with a live transcript"),
   transcript: nl("5-transcript", "Editable transcribed note"),
   summary: nl("6-summary", "AI summary of a note"),
-  vocab: nl("7-vocab", "My Vocab List screen"),
+  vocab: nl("7-vocab", "My Vocab List screen with saved words and their definitions"),
 };
 
 const m = (f: string, w: number, h: number, alt: string, caption = "") => ({ src: `/images/moms/${f}.jpg`, w, h, alt, caption });
