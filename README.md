@@ -9,6 +9,14 @@ Next.js 14 (App Router) · React · TypeScript · Tailwind · Framer Motion · L
 
 The site deliberately shows no email, phone, photo or address (the NAVER application forbids personal contact details). Public links: GitHub, LinkedIn and `public/resume.pdf`, with defaults in `lib/content.ts`. Replace `public/resume.pdf` to update the resume.
 
+## PDF portfolio
+`public/Jaeyoung_Park_Portfolio_EN.pdf` (English, A4) is linked from the hero and footer as "Download Portfolio (PDF)". It's built from `pdf/portfolio.html`, a separate print layout that reuses the screenshots in `public/images`:
+
+    npx playwright install chromium   # once
+    npm run pdf                      # needs the playwright package available (npm i -D playwright, or a global install)
+
+The script fails if anything runs past a page's bottom margin. Fonts are Inter (OFL), bundled in `pdf/fonts`. Rebuild and commit the PDF after editing the HTML.
+
 ## Deploy on Vercel
 Push to GitHub, import the repo at vercel.com/new (framework auto-detected), set `NEXT_PUBLIC_SITE_URL` (others are optional), deploy.
 

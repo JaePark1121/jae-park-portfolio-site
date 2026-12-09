@@ -30,8 +30,8 @@ const nlSteps = [
     body: { en: "GPT-3.5 Turbo turns a saved note into a shorter summary you can review later.",
       ko: "저장한 노트를 GPT-3.5 Turbo가 나중에 복습하기 좋은 짧은 요약으로 만들어 줍니다." } },
   { shot: nlShots.vocab, title: { en: "Vocabulary list", ko: "단어장" },
-    body: { en: "GPT-3.5 Turbo can also pull vocabulary out of a note into a list for review. This screenshot shows the list before any words were added.",
-      ko: "GPT-3.5 Turbo로 노트에서 단어를 뽑아 복습용 목록을 만들 수도 있습니다. 이 화면은 아직 단어를 추가하기 전의 빈 목록입니다." } },
+    body: { en: "GPT-3.5 Turbo can also pull vocabulary out of a note into a list for review, with a short definition for each word.",
+      ko: "GPT-3.5 Turbo로 노트에서 단어를 뽑아, 짧은 뜻과 함께 복습용 목록으로 만들 수도 있습니다." } },
 ];
 
 /** Large selected screenshot, selectable thumbnails, back/next, a caption and a lightbox. Nothing is cropped. */
