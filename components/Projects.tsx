@@ -12,7 +12,7 @@ const items = [
     tech: ["OpenAI", "Claude", "LaTeX/TikZ", "Django", "PostgreSQL", "AWS S3"] },
   { id: "notelearning", name: "NoteLearning", kind: { en: "Android app · 2023", ko: "Android 앱 · 2023" },
     desc: { en: "An app I built in high school to record, transcribe and summarize lectures, so I could listen instead of just writing.",
-      ko: "필기하느라 수업을 놓치는 게 싫어서 고등학생 때 직접 만든 앱입니다. 수업 내용을 텍스트로 옮기고 요약해 줍니다." },
+      ko: "고등학생 때 필기하느라 선생님 설명을 자주 놓쳐서 직접 만든 Android 앱입니다. 수업 중 음성을 실시간으로 텍스트로 옮기고, GPT-3.5 Turbo로 요약과 단어장을 만들어 줍니다." },
     tech: ["Java", "Android", "GPT-3.5 Turbo", "Firebase Authentication", "Firebase Realtime Database"] },
   { id: "moms", name: "MOMS Group", kind: { en: "Team website · 2024", ko: "팀 웹사이트 · 2024" },
     desc: { en: "A website for a support group, shaped by user testing. My teammate led the design and I built the front-end.",
