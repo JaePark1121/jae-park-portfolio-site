@@ -11,7 +11,7 @@ const things = [
       ko: "교육 자료를 읽다가 어려운 개념이 나오면, 텍스트나 AI가 만든 이미지, LaTeX 과학 다이어그램으로 설명해 주는 기능을 만들었습니다. 이 기능은 Concept Canvas라는 이름으로 실제 QiMeta 서비스에 통합됐습니다. 그 밖에 PDF Chat과 교사–학생용 백엔드 프로토타입도 개발했습니다." } },
   { href: "#notelearning", label: { en: "An app of my own", ko: "혼자 만든 앱" }, title: { en: "NoteLearning", ko: "NoteLearning" },
     d: { en: "In high school I built an Android app that transcribes a lecture as it happens and summarizes it with GPT-3.5 Turbo. I used it for my own classes.",
-      ko: "고등학생 때 필기하느라 정작 수업에 집중하지 못하는 게 늘 아쉬웠습니다. 그래서 제가 쓰려고 Android 앱을 직접 만들었습니다. 선생님 말씀을 실시간으로 텍스트로 옮기고, GPT-3.5 Turbo로 노트를 요약하거나 단어장을 만들 수 있습니다." } },
+      ko: "고등학생 때 필기하느라 선생님 설명을 놓치는 일이 많았습니다. 수업 내용을 대신 기록해 주는 앱이 있으면 좋겠다는 생각에 직접 Android 앱을 만들었습니다. 수업 중 음성을 실시간으로 텍스트로 옮기고, GPT-3.5 Turbo로 노트를 요약하거나 단어장을 만들 수 있는 앱입니다." } },
   { href: "#moms", label: { en: "Front-end, with a team", ko: "팀 프로젝트 · 프론트엔드" }, title: { en: "MOMS Group", ko: "MOMS Group" },
     d: { en: "A website for a support group of mothers who lost children to gun violence. My teammate led the design; I worked on it with her and built the front-end.",
       ko: "MOMS Group을 위한 새 웹사이트의 프론트엔드를 팀원들과 처음부터 만들었습니다. 와이어프레임과 디자인은 디자인 전공 팀원이 주도했습니다. 저는 디자인 논의에 참여해 사용자 테스트 의견을 반영하는 데 힘을 보탰고, 실제 프론트엔드 구현을 주로 맡았습니다." } },
