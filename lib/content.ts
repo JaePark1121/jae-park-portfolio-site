@@ -9,6 +9,8 @@ const env = (v: string | undefined, d: string | null) => (v && v.trim() ? v.trim
 export const GITHUB = env(process.env.NEXT_PUBLIC_GITHUB_URL, "https://github.com/JaePark1121/Jae-Park-Portfolio")!;
 export const LINKEDIN = env(process.env.NEXT_PUBLIC_LINKEDIN_URL, "https://www.linkedin.com/in/jae-park-365359348/")!;
 export const RESUME = env(process.env.NEXT_PUBLIC_RESUME_URL, "/resume.pdf")!;
+// English-only PDF portfolio, built from pdf/portfolio.html with `npm run pdf`.
+export const PORTFOLIO_PDF = "/Jaeyoung_Park_Portfolio_EN.pdf";
 export const MOMS_REPO = env(process.env.NEXT_PUBLIC_MOMS_REPO_URL, "https://github.com/JaePark1121/MOMS-Website");
 // Added at Jae's request (2026-12-01). The old OpenAI key in that repo has been revoked.
 export const NOTELEARNING_REPO = env(process.env.NEXT_PUBLIC_NOTELEARNING_REPO_URL, "https://github.com/JaePark1121/notelearning");

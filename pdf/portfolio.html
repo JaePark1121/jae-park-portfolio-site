@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jaeyoung (Jae) Park | Software Engineering Portfolio</title>
+<meta name="author" content="Jaeyoung (Jae) Park">
+<meta name="description" content="Software engineering portfolio: QiMeta internship, NoteLearning and MOMS Group.">
+<!--
+  Print layout for the downloadable PDF. Not part of the Next.js site.
+  Build: npm run pdf  (renders this file with Playwright into public/Jaeyoung_Park_Portfolio_EN.pdf)
+  Every screenshot is a real capture from public/images. No email or phone on purpose (see README).
+-->
+<style>
+  @font-face { font-family: "InterPDF"; src: url("fonts/Inter-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "InterPDF"; src: url("fonts/Inter-Medium.ttf"); font-weight: 500; }
+  @font-face { font-family: "InterPDF"; src: url("fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+  @font-face { font-family: "InterPDF"; src: url("fonts/Inter-Bold.ttf"); font-weight: 700; }
+
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #0b1b33; --mute: #5b6b82; --line: #e3e8f0; --accent: #2f5bea; --wash: #f5f8fd; --teal: #0f9aa8;
+    --oai-bg: #ecfdf5; --oai-bd: #6ee7b7; --oai-fg: #065f46;
+    --cl-bg: #fff7ed; --cl-bd: #fdba74; --cl-fg: #9a3412;
+    --rd-bg: #f1f5f9; --rd-bd: #cbd5e1; --rd-fg: #334155;
+    --er-bg: #fef2f2; --er-bd: #fca5a5; --er-fg: #991b1b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "InterPDF", sans-serif; color: var(--ink); font-size: 9.2pt; line-height: 1.5;
+    font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; background: #fff; }
+  a { color: var(--accent); text-decoration: none; }
+  img { display: block; }
+
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; padding: 15mm 16mm 18mm; break-after: page; background: #fff; }
+  .page:last-child { break-after: auto; }
+  .foot { position: absolute; left: 16mm; right: 16mm; bottom: 8.5mm; display: flex; justify-content: space-between;
+    font-size: 7.2pt; color: var(--mute); border-top: 0.6pt solid var(--line); padding-top: 2.2mm; }
+  .foot b { font-weight: 600; color: var(--ink); }
+
+  /* type */
+  .kicker { font-size: 7.6pt; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: 19pt; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; }
+  h2 { font-size: 12.5pt; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 10pt; font-weight: 600; }
+  .meta { color: var(--mute); font-size: 8.6pt; margin-top: 1mm; }
+  p + p { margin-top: 2.2mm; }
+  .lead { font-size: 9.8pt; }
+  .mute { color: var(--mute); }
+  .small { font-size: 8pt; }
+  .cap { font-size: 7.5pt; line-height: 1.4; color: var(--mute); margin-top: 1.4mm; }
+  .cap b { color: var(--ink); font-weight: 600; }
+  ul.list { padding-left: 4mm; }
+  ul.list li + li { margin-top: 1mm; }
+  .rule { height: 0.6pt; background: var(--line); margin: 5mm 0; }
+
+  /* chips */
+  .tags { display: flex; flex-wrap: wrap; gap: 1.3mm; }
+  .tag { display: inline-block; border: 0.6pt solid var(--line); background: #fff; color: var(--mute); border-radius: 1.2mm;
+    padding: 0.35mm 1.7mm; font-size: 7.2pt; font-weight: 500; white-space: nowrap; }
+  .st { font-size: 7.2pt; font-weight: 600; border-radius: 1.2mm; padding: 0.35mm 1.8mm; border: 0.6pt solid; white-space: nowrap; display: inline-block; }
+  .st.solo { color: var(--accent); background: #eef2fd; border-color: #b5c6f7; }
+  .st.int { color: var(--oai-fg); background: var(--oai-bg); border-color: var(--oai-bd); }
+  .st.proto { color: #92400e; background: #fffbeb; border-color: #fcd34d; }
+  .st.team { color: var(--teal); background: #ecfafb; border-color: #9edde3; }
+  .head-row { display: flex; align-items: center; gap: 2mm; flex-wrap: wrap; }
+
+  /* frames */
+  .frame { border: 0.6pt solid var(--line); border-radius: 2mm; overflow: hidden; background: #fff; }
+  .frame .bar { height: 4.2mm; background: var(--wash); border-bottom: 0.6pt solid var(--line); display: flex; align-items: center; gap: 1mm; padding: 0 2mm; }
+  .frame .bar i { width: 1.4mm; height: 1.4mm; border-radius: 50%; background: #cfd8e6; display: block; }
+  .frame .bar span { margin-left: 1.5mm; font-size: 6.4pt; color: var(--mute); font-weight: 500; }
+  .frame img { width: 100%; }
+  .crop { overflow: hidden; }
+  .crop img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  .phone { border: 1.1mm solid #1b2536; border-radius: 4mm; overflow: hidden; background: #1b2536; }
+  .phone img { width: 100%; border-radius: 2.6mm; }
+
+  .box { border: 0.6pt solid var(--line); border-radius: 2mm; padding: 3.5mm 4mm; background: #fff; }
+  .wash { background: var(--wash); }
+  .note { border-left: 1mm solid #f59e0b; background: #fffbeb; padding: 2.6mm 3.5mm; border-radius: 0 1.5mm 1.5mm 0; font-size: 8.3pt; color: #78350f; }
+  .note.blue { border-left-color: var(--accent); background: #f2f5fe; color: var(--ink); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+
+  /* cover */
+  .cover { padding: 0; }
+  .cover .top { height: 178mm; padding: 26mm 20mm 0; position: relative;
+    background-image: linear-gradient(to bottom, rgba(255,255,255,0) 55%, #fff),
+      linear-gradient(rgba(47,91,234,0.07) 0.6pt, transparent 0.6pt), linear-gradient(90deg, rgba(47,91,234,0.07) 0.6pt, transparent 0.6pt);
+    background-size: 100% 100%, 8mm 8mm, 8mm 8mm; }
+  .cover .title { font-size: 11pt; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .cover .name { font-size: 34pt; font-weight: 600; letter-spacing: -0.025em; line-height: 1.08; margin-top: 7mm; }
+  .cover .uni { font-size: 12.5pt; margin-top: 6mm; line-height: 1.45; }
+  .cover .uni span { color: var(--mute); }
+  .cover .links { margin-top: 14mm; display: grid; grid-template-columns: 26mm auto; row-gap: 2.2mm; font-size: 9.4pt; }
+  .cover .links dt { color: var(--mute); }
+  .cover .links dd a { font-weight: 500; }
+  .cover .toc { position: absolute; left: 20mm; right: 20mm; bottom: 22mm; }
+  .strip { position: absolute; left: 20mm; right: 20mm; bottom: -26mm; display: grid; grid-template-columns: 1fr 17.5mm 1fr; gap: 6mm; align-items: center; }
+  .toc-row { display: grid; grid-template-columns: 11mm 1fr auto; align-items: baseline; padding: 3.4mm 0; border-top: 0.6pt solid var(--line); }
+  .toc-row:last-child { border-bottom: 0.6pt solid var(--line); }
+  .toc-row .n { font-family: ui-monospace, "InterPDF"; font-weight: 600; color: var(--accent); font-size: 9pt; }
+  .toc-row .t { font-weight: 600; font-size: 10.5pt; }
+  .toc-row .t span { font-weight: 400; color: var(--mute); font-size: 8.8pt; margin-left: 2mm; }
+  .toc-row .p { color: var(--mute); font-size: 8.5pt; }
+
+  /* overview */
+  .ov { display: grid; grid-template-columns: 1fr 62mm; gap: 6mm; padding: 8.5mm 0; border-top: 0.6pt solid var(--line); }
+  .ov:last-of-type { border-bottom: 0.6pt solid var(--line); }
+  .ov .num { font-weight: 600; color: var(--accent); font-size: 9pt; }
+  .ov h2 { margin-top: 0.5mm; }
+  .ov p { margin-top: 2.5mm; }
+  .ov .tags { margin-top: 3mm; }
+  .ov .go { font-size: 7.8pt; color: var(--mute); margin-top: 2.5mm; }
+
+  /* section header */
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 3mm; border-bottom: 0.6pt solid var(--line); margin-bottom: 5mm; }
+  .sec-head .r { text-align: right; font-size: 8pt; color: var(--mute); }
+
+  /* workstreams */
+  .ws { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 4mm; }
+  .ws > div { border: 0.6pt solid var(--line); border-radius: 2mm; padding: 2.6mm 3mm; background: var(--wash); }
+  .ws .l { font-weight: 600; color: var(--accent); font-size: 8pt; }
+  .ws .t { font-weight: 600; margin-top: 0.4mm; }
+  .ws .d { font-size: 7.8pt; color: var(--mute); margin-top: 0.8mm; }
+
+  /* pipeline steps */
+  .steps { counter-reset: s; }
+  .step { display: grid; grid-template-columns: 6mm 1fr; gap: 2.4mm; padding: 2.1mm 0; border-top: 0.6pt solid var(--line); }
+  .step:first-child { border-top: 0; padding-top: 0; }
+  .step .c { width: 5mm; height: 5mm; border-radius: 50%; background: var(--ink); color: #fff; font-size: 7.4pt; font-weight: 600; display: flex; align-items: center; justify-content: center; margin-top: 0.3mm; }
+  .step .c.loop { background: var(--cl-fg); }
+  .step .h { display: flex; gap: 2mm; align-items: center; flex-wrap: wrap; font-weight: 600; }
+  .step .b { font-size: 8.5pt; color: #24344d; margin-top: 0.4mm; }
+  .who { font-size: 6.8pt; font-weight: 600; border: 0.6pt solid; border-radius: 1mm; padding: 0.1mm 1.4mm; }
+  .who.oai { color: var(--oai-fg); background: var(--oai-bg); border-color: var(--oai-bd); }
+  .who.cl { color: var(--cl-fg); background: var(--cl-bg); border-color: var(--cl-bd); }
+  .who.rd { color: var(--rd-fg); background: var(--rd-bg); border-color: var(--rd-bd); }
+  .who.pl { color: var(--accent); background: #eef2fd; border-color: #b5c6f7; }
+
+  /* flows (PDF Chat) */
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .flow .lab { width: 20mm; flex: none; font-size: 7.6pt; font-weight: 600; color: var(--mute); padding-top: 1.2mm; }
+  .flow ol { list-style: none; display: flex; align-items: center; flex: 1; gap: 0; }
+  .flow li { display: flex; align-items: center; flex: 1 1 0; min-width: 0; }
+  .flow li .n { flex: 1; border: 0.6pt solid var(--line); background: #fff; border-radius: 1.4mm; padding: 1.3mm 1.8mm; min-height: 11mm; }
+  .flow li .n b { display: block; font-size: 7.6pt; font-weight: 600; line-height: 1.25; }
+  .flow li .n span { display: block; font-size: 6.8pt; color: var(--mute); line-height: 1.3; margin-top: 0.3mm; }
+  .flow li .ar { flex: none; width: 3.6mm; text-align: center; color: #9aa7ba; font-size: 8pt; }
+  .flow + .flow { margin-top: 2.2mm; }
+
+  table.perf { width: 100%; border-collapse: collapse; font-size: 8.4pt; font-variant-numeric: tabular-nums; }
+  table.perf th { text-align: right; font-weight: 600; font-size: 7.6pt; color: var(--mute); padding: 1.4mm 2mm; border-bottom: 0.8pt solid var(--ink); }
+  table.perf th:first-child, table.perf td:first-child { text-align: left; }
+  table.perf td { text-align: right; padding: 1.25mm 2mm; border-bottom: 0.6pt solid var(--line); }
+  table.perf td .s { color: var(--mute); font-size: 7pt; margin-left: 1mm; }
+  table.perf td.after { font-weight: 600; }
+
+  /* test findings */
+  .find { display: grid; grid-template-columns: 6mm 1fr 1fr; gap: 3mm; padding: 2.6mm 0; border-top: 0.6pt solid var(--line); font-size: 8.6pt; }
+  .find:last-child { border-bottom: 0.6pt solid var(--line); }
+  .find .i { font-weight: 600; color: var(--teal); }
+  .find .k { font-size: 6.8pt; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); display: block; margin-bottom: 0.5mm; }
+
+  .nlgrid { display: grid; grid-template-columns: 30mm 30mm 30mm 30mm 1fr; gap: 7mm 5mm; margin-top: 7mm; }
+  .stage { font-size: 7.2pt; font-weight: 600; color: var(--mute); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 1.4mm; }
+  .chain { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5mm; font-size: 7.8pt; font-weight: 500; margin: 2mm 0 3.5mm; }
+  .chain span.n { border: 0.6pt solid var(--line); background: var(--wash); border-radius: 1.2mm; padding: 0.5mm 2mm; }
+  .chain span.a { color: #9aa7ba; }
+
+  .laptop { margin: 0 auto; }
+  .laptop .screen { border: 2.2mm solid #1b2536; border-bottom-width: 2.6mm; border-radius: 3mm 3mm 0 0; overflow: hidden; background: #1b2536; }
+  .laptop .screen img { width: 100%; }
+  .laptop .base { height: 3mm; background: linear-gradient(#d7dde7, #b9c2d0); border-radius: 0 0 4mm 4mm; margin: 0 -6mm; position: relative; }
+  .laptop .base::after { content: ""; position: absolute; left: 50%; top: 0; width: 16mm; height: 1.1mm; margin-left: -8mm; background: #a8b2c2; border-radius: 0 0 1.5mm 1.5mm; }
+
+  /* contact */
+  .contact { background: var(--ink); color: #fff; padding: 0; }
+  .contact .in { position: absolute; left: 20mm; right: 20mm; top: 92mm; }
+  .contact h1 { font-size: 26pt; }
+  .contact .uni { margin-top: 5mm; font-size: 12pt; color: rgba(255,255,255,0.75); line-height: 1.5; }
+  .contact p.msg { margin-top: 10mm; font-size: 10.5pt; color: rgba(255,255,255,0.85); max-width: 135mm; }
+  .contact .links { margin-top: 10mm; display: grid; grid-template-columns: 30mm auto; row-gap: 3mm; font-size: 10pt; }
+  .contact .links dt { color: rgba(255,255,255,0.55); }
+  .contact .links a { color: #fff; font-weight: 500; border-bottom: 0.6pt solid rgba(255,255,255,0.35); }
+  .contact .foot { color: rgba(255,255,255,0.5); border-top-color: rgba(255,255,255,0.15); }
+  .contact .foot b { color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ===================== 1. COVER ===================== -->
+<section class="page cover">
+  <div class="top">
+    <p class="title">Software Engineering Portfolio</p>
+    <p class="name">Jaeyoung (Jae) Park</p>
+    <p class="uni">Carnegie Mellon University<br><span>Statistics and Machine Learning</span></p>
+    <dl class="links">
+      <dt>Website</dt><dd><a href="https://jae-park-portfolio-site.vercel.app/">jae-park-portfolio-site.vercel.app</a></dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/JaePark1121/Jae-Park-Portfolio">github.com/JaePark1121/Jae-Park-Portfolio</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jae-park-365359348/">linkedin.com/in/jae-park-365359348</a></dd>
+    </dl>
+    <div class="strip">
+      <div class="frame crop" style="height:40mm"><img src="../public/images/qimeta/product-5-diagram.jpg" alt="Concept Canvas in the QiMeta product" style="object-position:left top"></div>
+      <div class="phone"><img src="../public/images/nl/4-record.jpg" alt="NoteLearning recording screen"></div>
+      <div class="frame crop" style="height:40mm"><img src="../public/images/moms/final-home.jpg" alt="MOMS Group website"></div>
+    </div>
+  </div>
+  <div class="toc">
+    <a class="toc-row" href="#qimeta" style="color:inherit"><span class="n">01</span><span class="t">QiMeta internship<span>Concept Canvas, PDF Chat, teacher–student backend · 2025</span></span><span class="p">p. 3</span></a>
+    <a class="toc-row" href="#notelearning" style="color:inherit"><span class="n">02</span><span class="t">NoteLearning<span>Android app I built for my own classes · 2023</span></span><span class="p">p. 6</span></a>
+    <a class="toc-row" href="#moms" style="color:inherit"><span class="n">03</span><span class="t">MOMS Group<span>Team-built website, front-end · 2024</span></span><span class="p">p. 7</span></a>
+  </div>
+</section>
+
+<!-- ===================== 2. OVERVIEW ===================== -->
+<section class="page">
+  <p class="kicker">Overview</p>
+  <h1 style="margin-top:1.5mm">Three projects</h1>
+  <p class="mute" style="margin-top:2mm; max-width:150mm">An internship, an app I made for myself, and a team project. For each one I've tried to be clear about what I built and what other people built.</p>
+
+  <div style="margin-top:7mm">
+    <div class="ov">
+      <div>
+        <p class="num">01</p>
+        <h2>QiMeta Internship</h2>
+        <p class="meta">AI EdTech · Software Engineering Summer Associate · 2025</p>
+        <p>I built Concept Canvas, an AI feature that explains hard concepts with text, AI-generated images or scientific diagrams. QiMeta integrated it into the actual product. I also built two separate prototypes: PDF Chat and a teacher–student backend.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">OpenAI</span><span class="tag">Claude</span><span class="tag">LaTeX/TikZ</span><span class="tag">AWS S3</span></div>
+        <p class="go">Pages 3–5</p>
+      </div>
+      <div class="frame" style="align-self:center"><div class="bar"><i></i><i></i><i></i><span>My prototype</span></div><img src="../public/images/qimeta/proto-4-diagram.jpg" alt="Concept Canvas prototype showing a generated photosynthesis diagram"></div>
+    </div>
+
+    <div class="ov">
+      <div>
+        <p class="num">02</p>
+        <h2>NoteLearning</h2>
+        <p class="meta">Independent Android Application · 2023</p>
+        <p>Taking notes in class often made it harder for me to follow the lesson, so I built an Android app to help. It turns speech into text and uses GPT-3.5 Turbo to make summaries and vocabulary lists.</p>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Android SDK</span><span class="tag">SpeechRecognizer</span><span class="tag">Firebase</span><span class="tag">OpenAI API</span></div>
+        <p class="go">Page 6</p>
+      </div>
+      <div style="display:flex; gap:3mm; justify-content:center; align-self:center">
+        <div class="phone" style="width:22mm"><img src="../public/images/nl/4-record.jpg" alt="NoteLearning recording screen"></div>
+        <div class="phone" style="width:22mm"><img src="../public/images/nl/6-summary.jpg" alt="NoteLearning AI summary screen"></div>
+      </div>
+    </div>
+
+    <div class="ov">
+      <div>
+        <p class="num">03</p>
+        <h2>MOMS Group</h2>
+        <p class="meta">University Team Project · 2024</p>
+        <p>With a teammate, I built a new website for MOMS Group from scratch. She led most of the design work. I joined the design discussions, helped bring user-testing feedback into the design, and mainly implemented the front-end.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">User testing</span></div>
+        <p class="go">Pages 7–8</p>
+      </div>
+      <div class="frame" style="align-self:center"><div class="bar"><i></i><i></i><i></i><span>Final website</span></div><img src="../public/images/moms/final-home.jpg" alt="MOMS Group website home page"></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Jaeyoung (Jae) Park</b> · Software Engineering Portfolio</span><span>2</span></div>
+</section>
+
+<!-- ===================== 3. QIMETA: CONCEPT CANVAS ===================== -->
+<section class="page" id="qimeta">
+  <div class="sec-head">
+    <div><p class="kicker">01 · Internship</p><h1 style="margin-top:1mm">QiMeta</h1><p class="meta">Software Engineering Summer Associate · May–September 2025</p></div>
+    <div class="r">AI EdTech</div>
+  </div>
+
+  <p>QiMeta is an AI reading platform for students. Before I joined, it could already find important terms in an article and explain them using the article's context with RAG. I didn't build the platform or that feature. My internship had three parts:</p>
+  <div class="ws">
+    <div><p class="l">A</p><p class="t">Concept Canvas</p><p class="d">My main project. Integrated into the actual QiMeta product.</p></div>
+    <div><p class="l">B</p><p class="t">PDF Chat</p><p class="d">A prototype I built from scratch. Not released.</p></div>
+    <div><p class="l">C</p><p class="t">Teacher–student backend</p><p class="d">A smaller supporting prototype.</p></div>
+  </div>
+
+  <div class="rule" style="margin:5.5mm 0 4.5mm"></div>
+  <div class="head-row"><h2>A. Concept Canvas</h2><span class="st solo">Built by me</span><span class="st int">Integrated into QiMeta</span></div>
+  <p style="margin-top:2mm">Text isn't always the best way to explain something. Photosynthesis makes more sense as a diagram, and the Grand Canyon makes more sense as a picture. So I built a pipeline that decides how each concept should be explained: in text, with an image from GPT-4o image generation, or with a scientific diagram drawn in LaTeX/TikZ. The selected grade level goes into the OpenAI prompt, so a 5th grader and a 12th grader get different explanations.</p>
+
+  <p class="stage" style="margin-top:4.5mm">My prototype · input</p>
+  <div class="grid3" style="gap:3.5mm">
+    <figure><div class="frame crop" style="height:27mm"><img src="../public/images/qimeta/proto-1-start.jpg" alt="Prototype start screen"></div>
+      <figcaption class="cap"><b>Start.</b> Type a concept or paste a paragraph, and choose the student's background.</figcaption></figure>
+    <figure><div class="frame crop" style="height:27mm"><img src="../public/images/qimeta/proto-2-article.jpg" alt="A materials science abstract pasted into the prototype"></div>
+      <figcaption class="cap"><b>Paste an article.</b> The pipeline picks out the terms a student is likely to get stuck on.</figcaption></figure>
+    <figure><div class="frame crop" style="height:27mm"><img src="../public/images/qimeta/proto-3-grade.jpg" alt="Grade level dropdown"></div>
+      <figcaption class="cap"><b>Pick a grade (1–12).</b> It's included in the OpenAI prompt.</figcaption></figure>
+  </div>
+
+  <p class="stage" style="margin-top:4.5mm">My prototype · three kinds of output</p>
+  <div style="display:grid; grid-template-columns: 1.55fr 1fr; gap:3.5mm">
+    <figure><div class="frame"><img src="../public/images/qimeta/proto-4-diagram.jpg" alt="Generated photosynthesis diagram next to its definition"></div>
+      <figcaption class="cap"><b>Diagram.</b> Photosynthesis is about inputs, outputs and a reaction, so the pipeline chose a diagram. Claude wrote it as LaTeX/TikZ code, which was then rendered. The box on the left lets you ask for changes and regenerate.</figcaption></figure>
+    <div>
+      <figure><div class="frame"><img src="../public/images/qimeta/proto-6-image.jpg" alt="Generated image of the Grand Canyon with its definition"></div>
+        <figcaption class="cap"><b>Image.</b> For the Grand Canyon, what it looks like is the point, so it chose an image (GPT-4o) and says why.</figcaption></figure>
+      <figure style="margin-top:3mm"><div class="frame"><img src="../public/images/qimeta/proto-5-text.jpg" alt="Text explanation of photosynthesis"></div>
+        <figcaption class="cap"><b>Text.</b> The student can always override the choice. Here photosynthesis is switched back to text.</figcaption></figure>
+    </div>
+  </div>
+  <div class="foot"><span><b>Jaeyoung (Jae) Park</b> · QiMeta</span><span>3</span></div>
+</section>
+
+<!-- ===================== 4. QIMETA: PIPELINE ===================== -->
+<section class="page">
+  <p class="kicker">01 · QiMeta · Concept Canvas</p>
+  <h2 style="margin-top:1mm; font-size:15pt">How the pipeline works</h2>
+  <p style="margin-top:2mm">I tested different models and gave each one the job it did best. OpenAI handles most of the language work. For diagram code, Claude did better in my tests, so that step goes to Claude. I also didn't want to assume the generated code would always compile.</p>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6mm; margin-top:4.5mm">
+    <div class="steps">
+      <div class="step"><span class="c">1</span><div><p class="h">Find important terms <span class="who oai">OpenAI</span></p><p class="b">When an article is added, it's stored and indexed for RAG, and OpenAI picks out the terms a student will probably need help with.</p></div></div>
+      <div class="step"><span class="c">2</span><div><p class="h">Explain them in context <span class="who oai">OpenAI</span></p><p class="b">Each explanation is based on how the article uses the term. The selected grade level is part of the prompt.</p></div></div>
+      <div class="step"><span class="c">3</span><div><p class="h">Choose text, image or diagram <span class="who pl">Pipeline</span></p><p class="b">The pipeline picks the representation that fits the concept and gives a short reason. Images come from GPT-4o image generation.</p></div></div>
+      <div class="step"><span class="c">4</span><div><p class="h">Prepare diagram instructions <span class="who oai">OpenAI</span></p><p class="b">If a diagram fits, OpenAI turns the concept and its context into instructions for Claude.</p></div></div>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="c">5</span><div><p class="h">Write the diagram code <span class="who cl">Claude</span></p><p class="b">Claude writes the diagram in LaTeX/TikZ. I chose Claude for this after testing, because it wrote the most reliable diagram code.</p></div></div>
+      <div class="step"><span class="c">6</span><div><p class="h">Render it <span class="who rd">LaTeX renderer</span></p><p class="b">The code goes to a LaTeX rendering library, which produces the actual diagram.</p></div></div>
+      <div class="step"><span class="c loop">↻</span><div><p class="h">Recover from errors <span class="who oai">OpenAI</span><span class="who cl">Claude</span></p><p class="b">When rendering fails, the error goes back to OpenAI, which works out what went wrong and tells Claude. Claude revises the code, and the new version is rendered again.</p></div></div>
+    </div>
+  </div>
+
+  <div class="box wash" style="margin-top:5mm; padding:4mm 4mm 3mm">
+    <p class="h" style="font-weight:600; font-size:8.6pt">Diagram path, including the self-healing loop I designed</p>
+    <svg viewBox="0 0 712 214" width="100%" style="margin-top:2.5mm; font-family: InterPDF, sans-serif" role="img" aria-label="Diagram workflow with error recovery loop">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a97ab"/></marker>
+        <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+      </defs>
+      <!-- row 1 -->
+      <g><rect x="2" y="8" width="150" height="56" rx="7" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+        <text x="77" y="31" text-anchor="middle" font-size="13" font-weight="600" fill="#065f46">OpenAI</text>
+        <text x="77" y="49" text-anchor="middle" font-size="10.5" fill="#065f46">prepares instructions</text></g>
+      <g><rect x="189" y="8" width="150" height="56" rx="7" fill="#fff7ed" stroke="#fdba74" stroke-width="1.3"/>
+        <text x="264" y="31" text-anchor="middle" font-size="13" font-weight="600" fill="#9a3412">Claude</text>
+        <text x="264" y="49" text-anchor="middle" font-size="10.5" fill="#9a3412">writes LaTeX/TikZ code</text></g>
+      <g><rect x="376" y="8" width="150" height="56" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.3"/>
+        <text x="451" y="31" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">LaTeX renderer</text>
+        <text x="451" y="49" text-anchor="middle" font-size="10.5" fill="#334155">tries to render it</text></g>
+      <g><rect x="563" y="8" width="147" height="56" rx="7" fill="#fff" stroke="#34d399" stroke-width="1.6"/>
+        <text x="636" y="31" text-anchor="middle" font-size="13" font-weight="600" fill="#065f46">Completed diagram</text>
+        <text x="636" y="49" text-anchor="middle" font-size="10.5" fill="#065f46">shown to the student</text></g>
+      <line x1="153" y1="36" x2="186" y2="36" stroke="#8a97ab" stroke-width="1.5" marker-end="url(#ah)"/>
+      <line x1="340" y1="36" x2="373" y2="36" stroke="#8a97ab" stroke-width="1.5" marker-end="url(#ah)"/>
+      <line x1="527" y1="36" x2="560" y2="36" stroke="#10b981" stroke-width="1.5" marker-end="url(#ah)"/>
+      <text x="543" y="28" text-anchor="middle" font-size="9" fill="#047857">ok</text>
+      <!-- row 2: error path -->
+      <g><rect x="376" y="146" width="150" height="56" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3"/>
+        <text x="451" y="169" text-anchor="middle" font-size="13" font-weight="600" fill="#991b1b">Rendering error</text>
+        <text x="451" y="187" text-anchor="middle" font-size="10.5" fill="#991b1b">error details captured</text></g>
+      <g><rect x="189" y="146" width="150" height="56" rx="7" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+        <text x="264" y="169" text-anchor="middle" font-size="13" font-weight="600" fill="#065f46">OpenAI</text>
+        <text x="264" y="187" text-anchor="middle" font-size="10.5" fill="#065f46">interprets the error</text></g>
+      <line x1="451" y1="65" x2="451" y2="143" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ahr)"/>
+      <text x="459" y="108" font-size="9" fill="#c2410c">fails</text>
+      <line x1="375" y1="174" x2="342" y2="174" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ahr)"/>
+      <line x1="264" y1="145" x2="264" y2="67" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ahr)"/>
+      <text x="272" y="100" font-size="9" fill="#c2410c">tells Claude</text>
+      <text x="272" y="112" font-size="9" fill="#c2410c">what to fix</text>
+      <text x="10" y="164" font-size="10.5" font-weight="600" fill="#c2410c">↻ Self-healing loop</text>
+      <text x="10" y="181" font-size="10" fill="#5b6b82">Claude revises the code,</text>
+      <text x="10" y="195" font-size="10" fill="#5b6b82">then it's rendered again.</text>
+    </svg>
+  </div>
+
+  <div style="margin-top:5.5mm">
+    <div class="head-row"><h3 style="font-size:10.5pt">From my prototype to the actual product</h3></div>
+    <p style="margin-top:1.5mm">After I built the prototype, QiMeta integrated it into the product as Concept Canvas. It was restyled to match the rest of the site, but the flow is the same: describe a concept, pick a grade, and get text, an image or a diagram.</p>
+    <div style="display:grid; grid-template-columns: 1fr 5mm 1fr; align-items:center; margin-top:3mm">
+      <figure><p style="margin-bottom:1.4mm"><span class="st solo">My prototype</span></p><div class="frame crop" style="height:39mm"><img src="../public/images/qimeta/proto-4-diagram.jpg" alt="Prototype diagram output"></div></figure>
+      <div style="text-align:center; color:#8a97ab; font-size:12pt; padding-top:5mm">→</div>
+      <figure><p style="margin-bottom:1.4mm"><span class="st int">Integrated into QiMeta · actual product</span></p><div class="frame crop" style="height:39mm"><img src="../public/images/qimeta/product-5-diagram.jpg" alt="Concept Canvas in the QiMeta product showing a generated palinopsia diagram"></div></figure>
+    </div>
+    <p class="cap">Left: photosynthesis in my prototype. Right: palinopsia in Concept Canvas on the QiMeta website.</p>
+  </div>
+  <div class="foot"><span><b>Jaeyoung (Jae) Park</b> · QiMeta</span><span>4</span></div>
+</section>
+
+<!-- ===================== 5. QIMETA: PDF CHAT + BACKEND ===================== -->
+<section class="page">
+  <p class="kicker">01 · QiMeta</p>
+  <div class="head-row" style="margin-top:1mm"><h2 style="font-size:15pt">B. PDF Chat</h2><span class="st solo">Built by me</span><span class="st proto">Prototype · not released</span></div>
+  <p style="margin-top:2mm">Separately from Concept Canvas, I built a PDF Chat prototype from scratch. You upload a PDF, get a quick summary, and then ask questions about it. It stayed an independent prototype and was never released as a product feature.</p>
+  <div class="tags" style="margin-top:2.5mm"><span class="tag">Django</span><span class="tag">PostgreSQL</span><span class="tag">OpenAI Assistants API v2</span><span class="tag">OpenAI managed File Search</span><span class="tag">GPT-4o</span><span class="tag">AWS S3</span><span class="tag">PyMuPDF</span><span class="tag">Locust</span></div>
+
+  <div class="box" style="margin-top:4mm; padding:3.5mm">
+    <p style="font-weight:600; font-size:8.6pt; margin-bottom:2.5mm">How a PDF moves through the system</p>
+    <div class="flow"><p class="lab">1 · Upload</p><ol>
+      <li><div class="n"><b>Browser</b><span>asks Django for a presigned POST</span></div><span class="ar">→</span></li>
+      <li><div class="n"><b>Amazon S3</b><span>browser uploads the PDF directly</span></div><span class="ar">→</span></li>
+      <li><div class="n"><b>Django</b><span>browser notifies it over HTTP</span></div><span class="ar">→</span></li>
+      <li><div class="n"><b>PostgreSQL + thread</b><span>metadata saved, Assistant thread created</span></div></li></ol></div>
+    <div class="flow"><p class="lab">2 · Summary</p><ol>
+      <li><div class="n"><b>Django</b><span>gets the PDF from S3</span></div><span class="ar">→</span></li>
+      <li><div class="n"><b>PyMuPDF</b><span>extracts the text</span></div><span class="ar">→</span></li>
+      <li><div class="n"><b>First 6,000 chars</b><span>text is truncated</span></div><span class="ar">→</span></li>
+      <li><div class="n"><b>GPT-4o</b><span>five-bullet summary</span></div><span class="ar">→</span></li>
+      <li><div class="n"><b>PostgreSQL</b><span>summary + latency saved</span></div></li></ol></div>
+    <div class="flow"><p class="lab">3 · Questions</p><ol>
+      <li><div class="n"><b>Assistants API v2</b><span>one thread per document</span></div><span class="ar">→</span></li>
+      <li><div class="n"><b>Managed File Search</b><span>OpenAI does indexing and retrieval</span></div><span class="ar">→</span></li>
+      <li><div class="n"><b>Answer</b><span>grounded in the PDF, with follow-ups</span></div></li></ol></div>
+    <p class="small mute" style="margin-top:2.5mm">I didn't build my own chunking, embeddings or vector search. OpenAI's managed File Search handles that.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 78mm; gap:6mm; margin-top:4.5mm">
+    <div>
+      <h3>Making it faster</h3>
+      <p style="margin-top:1.5mm">The first version was slow. Every upload went through Django on its way to S3, and in a Locust load test with 10 concurrent users, a summary took about 17 to 25 seconds end to end. I changed two things:</p>
+      <ul class="list" style="margin-top:2mm">
+        <li>The browser now uploads straight to S3 with a presigned POST, so the upload itself no longer goes through Django. Django still fetches the PDF from S3 when it makes the summary.</li>
+        <li>I replaced pdfplumber with PyMuPDF, which was about 2–3x faster in my tests.</li>
+      </ul>
+    </div>
+    <div>
+      <table class="perf">
+        <thead><tr><th>Pages</th><th>Before<br>end-to-end</th><th>After<br>upload + summary</th></tr></thead>
+        <tbody>
+          <tr><td>3</td><td>24.5s</td><td class="after">8.3s <span class="s">(2.1 + 6.2)</span></td></tr>
+          <tr><td>6</td><td>17.0s</td><td class="after">7.4s <span class="s">(1.8 + 5.6)</span></td></tr>
+          <tr><td>10</td><td>19.2s</td><td class="after">7.2s <span class="s">(1.4 + 5.8)</span></td></tr>
+          <tr><td>16</td><td>19.6s</td><td class="after">8.0s <span class="s">(1.9 + 6.1)</span></td></tr>
+          <tr><td>21</td><td>21.9s</td><td class="after">8.1s <span class="s">(2.2 + 5.9)</span></td></tr>
+        </tbody>
+      </table>
+      <p class="cap">Locust, 10 concurrent users, mean seconds.</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:3mm"><b>Caveat:</b> the before numbers are end-to-end latency, while the after numbers are upload and summary measured separately. Since they weren't measured the same way, this is an indicative comparison, not a controlled like-for-like benchmark, so I don't quote a percentage improvement.</p>
+
+  <div class="rule" style="margin:5mm 0 4mm"></div>
+  <div class="head-row"><h2>C. Teacher–student backend</h2><span class="st proto">Supporting prototype</span></div>
+  <p style="margin-top:2mm">I also built a backend prototype for a school version of the platform, using Django and PostgreSQL. It was a prototype and wasn't deployed to production.</p>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6mm; margin-top:3mm">
+    <div><p class="stage">Data models</p><div class="tags"><span class="tag">Organization</span><span class="tag">Teacher</span><span class="tag">Student</span><span class="tag">Class</span><span class="tag">Enrollment</span><span class="tag">Article</span><span class="tag">ReadingSession</span><span class="tag">Test</span><span class="tag">TestScore</span></div></div>
+    <div><p class="stage">What I implemented</p>
+      <ul class="list small" style="columns:2; column-gap:5mm"><li>Role-based access</li><li>Organization-scoped data</li><li>Teacher and student dashboards</li><li>Class management</li><li>Reading and assessment reports</li><li>CSV gradebook import/export</li></ul></div>
+  </div>
+
+  <p class="small mute" style="margin-top:5mm; font-style:normal; border-top:0.6pt solid var(--line); padding-top:2.5mm">Certain implementation details have been generalized to respect company confidentiality. The prototypes and technical contributions described in this case study reflect my individual work during the internship.</p>
+  <div class="foot"><span><b>Jaeyoung (Jae) Park</b> · QiMeta</span><span>5</span></div>
+</section>
+
+<!-- ===================== 6. NOTELEARNING ===================== -->
+<section class="page" id="notelearning">
+  <div class="sec-head">
+    <div><p class="kicker">02 · Personal project</p><h1 style="margin-top:1mm">NoteLearning</h1><p class="meta">Independent Android Application · June–November 2023</p></div>
+    <div class="r"><span class="st solo">Built by me</span></div>
+  </div>
+
+  <div style="max-width:160mm">
+      <p>In eleventh grade, some of my classes, including English and Physics, didn't use textbooks. Teachers shared slides instead, and I often spent more time writing down what they said than actually listening.</p>
+      <p>I thought it would help if an app could take the notes for me, so I could pay attention in class. That's how NoteLearning started.</p>
+      <p>I used it in my own classes and shared it with a few friends. It worked well for me, but paying for the AI API usage made it hard to give it out more widely.</p>
+  </div>
+
+  <div class="nlgrid">
+    <figure><div class="phone"><img src="../public/images/nl/1-signin.jpg" alt="Sign-in screen"></div><figcaption class="cap"><b>1 Sign in.</b> Firebase Authentication, so each student's notes stay theirs.</figcaption></figure>
+    <figure><div class="phone"><img src="../public/images/nl/2-home.jpg" alt="Notes home screen"></div><figcaption class="cap"><b>2 Home.</b> Notebooks with dates, search, and a Bookmark tab.</figcaption></figure>
+    <figure><div class="phone"><img src="../public/images/nl/3-new-tab.jpg" alt="Add New Tab dialog"></div><figcaption class="cap"><b>3 Notebooks.</b> Add your own tabs, like one per subject.</figcaption></figure>
+    <figure><div class="phone"><img src="../public/images/nl/4-record.jpg" alt="Recording screen with live transcript"></div><figcaption class="cap"><b>4 Record.</b> Speech becomes text while the teacher talks.</figcaption></figure>
+    <div class="box wash" style="padding:3mm 3mm; align-self:start">
+      <p class="stage" style="margin-bottom:1mm">What it does</p>
+      <ul class="list small"><li>Live speech-to-text with Android SpeechRecognizer</li><li>Editable transcripts, saved as notes</li><li>A home tab plus your own notebook tabs</li><li>Search and bookmarks</li><li>GPT-3.5 Turbo summaries and vocabulary lists</li></ul>
+    </div>
+    <figure><div class="phone"><img src="../public/images/nl/5-transcript.jpg" alt="Editable transcript"></div><figcaption class="cap"><b>5 Edit.</b> Recognition isn't perfect, so the transcript is editable.</figcaption></figure>
+    <figure><div class="phone"><img src="../public/images/nl/6-summary.jpg" alt="AI summary"></div><figcaption class="cap"><b>6 Summary.</b> GPT-3.5 Turbo turns a saved note into a short summary.</figcaption></figure>
+    <figure><div class="phone"><img src="../public/images/nl/7-vocab.jpg" alt="Vocabulary list screen"></div><figcaption class="cap"><b>7 Vocabulary.</b> Words from a note go into a list (shown before any were added).</figcaption></figure>
+    <div class="small" style="grid-column: span 2">
+      <p class="stage" style="margin-bottom:1mm">How it's built</p>
+      <p>I wrote the whole app in Java with the Android SDK and AndroidX. There's no custom backend server: the app talks directly to Firebase Authentication, Firebase Realtime Database and the OpenAI Chat Completions API.</p>
+      <div class="tags" style="margin-top:2mm"><span class="tag">Java</span><span class="tag">Android SDK</span><span class="tag">AndroidX</span><span class="tag">SpeechRecognizer</span><span class="tag">Firebase Authentication</span><span class="tag">Firebase Realtime Database</span><span class="tag">OpenAI API · GPT-3.5 Turbo</span></div>
+      <p class="note" style="margin-top:3.5mm"><b>Looking back:</b> the app called the OpenAI API straight from the phone, so the API key was inside the app. If I rebuilt it today, I'd move the AI calls behind a small backend service so the key never ships with the app.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span><b>Jaeyoung (Jae) Park</b> · NoteLearning</span><span>6</span></div>
+</section>
+
+<!-- ===================== 7. MOMS: CONTEXT + PROCESS ===================== -->
+<section class="page" id="moms">
+  <div class="sec-head">
+    <div><p class="kicker">03 · Team project</p><h1 style="margin-top:1mm">MOMS Group</h1><p class="meta">University Team Project · September–December 2024</p></div>
+    <div class="r"><span class="st team">Team project · I built the front-end</span></div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 76mm; gap:7mm; align-items:start">
+    <div>
+      <p>MOMS (Mothers of Murdered Sons) Group supports mothers who have lost children to gun violence. Its founder, Tina Ford, was our client. For a university course, our team built a new website for the group from scratch, with information about the group, a peer-support forum and resources.</p>
+      <p>My teammate, who studied design, led most of the wireframe and design work. I worked closely with her: I shared ideas, talked through improvements, and brought user-testing feedback into our design discussions. My main job was implementing the front-end, which I built with HTML, CSS, JavaScript and Bootstrap.</p>
+    </div>
+    <div class="laptop" style="width:62mm; margin-top:2mm"><div class="screen"><img src="../public/images/moms/final-home.jpg" alt="The finished MOMS Group website home page"></div><div class="base"></div>
+      <p class="cap" style="text-align:center; margin-top:2mm">The finished website (front-end I built).</p></div>
+  </div>
+
+  <table class="perf" style="margin-top:4.5mm; font-size:8.2pt">
+    <thead><tr><th>Who did what</th><th style="text-align:left">Who</th></tr></thead>
+    <tbody>
+      <tr><td>Wireframes and visual design</td><td style="text-align:left">My teammate led it. I shared ideas and feedback.</td></tr>
+      <tr><td>Design discussions and changes from user testing</td><td style="text-align:left">Together</td></tr>
+      <tr><td>Front-end implementation</td><td style="text-align:left"><b>Mainly me</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="chain"><span class="n">Competitive analysis</span><span class="a">→</span><span class="n">Low-fi</span><span class="a">→</span><span class="n">Mid-fi</span><span class="a">→</span><span class="n">High-fi</span><span class="a">→</span><span class="n">Final website</span></div>
+
+  <div style="display:grid; grid-template-columns: 82mm 1fr; gap:6mm; align-items:start">
+    <figure><div class="frame"><img src="../public/images/moms/competitive-analysis.jpg" alt="Competitive analysis table comparing existing resources"></div>
+      <figcaption class="cap"><b>Competitive analysis</b> from our team presentation.</figcaption></figure>
+    <div class="small">
+      <h3 style="font-size:9.4pt">Why build a new site?</h3>
+      <p style="margin-top:1mm">We compared existing resources on things like a community forum, state-sorted resources and pages honoring each member's legacy. What we noticed:</p>
+      <ul class="list" style="margin-top:1.5mm"><li>Most had no space where mothers could ask questions and talk to each other.</li><li>They often felt impersonal and didn't honor individual stories.</li><li>Facebook wasn't really built for what the group needed.</li><li>Resources were too general for the group's situation.</li></ul>
+    </div>
+  </div>
+
+  <p class="stage" style="margin-top:5mm">Home page, stage by stage</p>
+  <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:3.5mm">
+    <figure><div class="frame crop" style="height:44mm"><img src="../public/images/moms/lofi-home.jpg" alt="Low-fidelity home page wireframe"></div><figcaption class="cap"><b>Low-fi.</b> Black-and-white layouts to agree on structure first.</figcaption></figure>
+    <figure><div class="frame crop" style="height:44mm"><img src="../public/images/moms/midfi-home.jpg" alt="Mid-fidelity home page wireframe"></div><figcaption class="cap"><b>Mid-fi.</b> Real photos and the calm, uplifting style Tina wanted. No About page yet.</figcaption></figure>
+    <figure><div class="frame crop" style="height:44mm"><img src="../public/images/moms/hifi-home.jpg" alt="High-fidelity home page design"></div><figcaption class="cap"><b>High-fi.</b> After user testing: mission moved up, About page added.</figcaption></figure>
+    <figure><div class="frame crop" style="height:44mm"><img src="../public/images/moms/final-home.jpg" alt="Final website home page" style="height:auto"></div><figcaption class="cap"><b>Final website.</b> The front-end I built from the designs.</figcaption></figure>
+  </div>
+  <p class="cap" style="margin-top:1.2mm">Wireframes and designs were led by my teammate. Shown cropped to the top of each page.</p>
+  <div class="foot"><span><b>Jaeyoung (Jae) Park</b> · MOMS Group</span><span>7</span></div>
+</section>
+
+<!-- ===================== 8. MOMS: TESTING + ABOUT ===================== -->
+<section class="page">
+  <p class="kicker">03 · MOMS Group</p>
+  <h2 style="margin-top:1mm; font-size:15pt">What user testing changed</h2>
+  <p style="margin-top:2mm">As a team, we ran eight user tests with people from different user groups. People liked the calm tone and most actions felt clear, but three things didn't work:</p>
+
+  <div style="margin-top:3.5mm">
+    <div class="find"><span class="i">1</span><div><span class="k">What we heard</span>Users had trouble finding the button to create a post.</div><div><span class="k">What we changed</span>We made Create Post more visible and moved it next to the forum search.</div></div>
+    <div class="find"><span class="i">2</span><div><span class="k">What we heard</span>Social workers suggested an About page so the site would feel more credible.</div><div><span class="k">What we changed</span>We added an About page and made the group's mission more prominent on the home page.</div></div>
+    <div class="find"><span class="i">3</span><div><span class="k">What we heard</span>A separate "add resources" feature confused people.</div><div><span class="k">What we changed</span>We removed it and let people suggest resources through the forum instead.</div></div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1fr 66mm; gap:7mm; margin-top:8mm; align-items:start">
+    <div>
+      <h3 style="font-size:10.5pt">The About page took a conversation</h3>
+      <p style="margin-top:1.5mm">From the start, Tina didn't want the site to feel like a donation page or like it was promoting the group. What mattered most to her was getting resources to grieving mothers.</p>
+      <p>Then, in user testing, social workers told us an About page would help people trust the site. Both points made sense. As a team we talked it through and brought it to Tina, explaining that a short introduction to the group's mission could build trust without pulling attention away from the community.</p>
+      <p>She agreed, and we added an About page that explains the group's mission.</p>
+    </div>
+    <figure><div class="frame crop" style="height:68mm"><img src="../public/images/moms/hifi-about.jpg" alt="High-fidelity About page design"></div><figcaption class="cap"><b>The new About page</b> (high-fidelity design).</figcaption></figure>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1.45fr 1fr; gap:7mm; margin-top:9mm; align-items:start">
+    <figure><div class="frame"><div class="bar"><i></i><i></i><i></i><span>Forum</span></div><img src="../public/images/moms/final-forum.jpg" alt="MOMS Group website forum page"></div></figure>
+    <div>
+      <h3 style="font-size:10.5pt">The finished website</h3>
+      <p style="margin-top:1.5mm">This is the forum page of the front-end I built, running in a browser. The Create Post button sits right next to the forum search, which came straight out of testing.</p>
+      <p class="small" style="margin-top:3mm">Code: <a href="https://github.com/JaePark1121/MOMS-Website">github.com/JaePark1121/MOMS-Website</a></p>
+    </div>
+  </div>
+  <div class="foot"><span><b>Jaeyoung (Jae) Park</b> · MOMS Group</span><span>8</span></div>
+</section>
+
+<!-- ===================== 9. CONTACT ===================== -->
+<section class="page contact">
+  <div class="in">
+    <h1>Thanks for reading.</h1>
+    <p class="uni">Jaeyoung (Jae) Park<br>Carnegie Mellon University · Statistics and Machine Learning</p>
+    <p class="msg">I'm looking for software engineering and product engineering internships. The website has interactive versions of these projects and my resume.</p>
+    <dl class="links">
+      <dt>Website</dt><dd><a href="https://jae-park-portfolio-site.vercel.app/">jae-park-portfolio-site.vercel.app</a></dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/JaePark1121/Jae-Park-Portfolio">github.com/JaePark1121/Jae-Park-Portfolio</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jae-park-365359348/">linkedin.com/in/jae-park-365359348</a></dd>
+    </dl>
+  </div>
+  <div class="foot"><span><b>Jaeyoung (Jae) Park</b> · Software Engineering Portfolio</span><span>9</span></div>
+</section>
+
+</body>
+</html>

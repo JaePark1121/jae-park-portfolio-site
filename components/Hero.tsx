@@ -1,7 +1,7 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
 import { Github, Linkedin, FileDown, ArrowDown, ArrowUpRight } from "lucide-react";
-import { GITHUB, LINKEDIN, RESUME, NAME } from "@/lib/content";
+import { GITHUB, LINKEDIN, RESUME, NAME, PORTFOLIO_PDF } from "@/lib/content";
 import { useT } from "@/lib/i18n";
 
 const btn = "inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-colors";
@@ -33,6 +33,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#projects" className={`${btn} bg-ink text-white hover:bg-ink/90`}>{t("See my projects", "프로젝트 보기")} <ArrowDown size={15} /></a>
             <a href={RESUME} target="_blank" rel="noopener" className={`${btn} border border-line bg-white hover:border-accent`}><FileDown size={15} />{t("Resume", "이력서")}</a>
+            <a href={PORTFOLIO_PDF} download className={`${btn} border border-line bg-white hover:border-accent`}><FileDown size={15} />{t("Download Portfolio (PDF)", "포트폴리오 PDF (영문)")}</a>
           </div>
           <div className="mt-5 flex flex-wrap gap-5 text-sm text-mute">
             <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-ink"><Github size={15} />GitHub</a>
