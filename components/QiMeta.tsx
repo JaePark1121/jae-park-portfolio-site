@@ -136,8 +136,8 @@ const actorStyle: Record<Actor, string> = {
 const pipeline: { actor: Actor; who: L<string>; title: L<string>; body: L<string> }[] = [
   { actor: "openai", who: { en: "OpenAI", ko: "OpenAI" },
     title: { en: "Find the important terms", ko: "중요한 용어 찾기" },
-    body: { en: "When an article comes in, it's stored and indexed for RAG (that part of QiMeta already existed), and OpenAI picks out the terms a student is likely to need help with.",
-      ko: "글이 들어오면 RAG를 위해 저장되고 인덱싱됩니다(이 부분은 QiMeta에 원래 있던 기능입니다). 이때 OpenAI가 학생이 어려워할 만한 용어를 골라냅니다." } },
+    body: { en: "When an article comes in, it's stored and indexed for RAG (that part of QiMeta already existed), and OpenAI identifies the important terms in the article.",
+      ko: "글이 들어오면 RAG를 위해 저장되고 인덱싱됩니다(이 부분은 QiMeta에 원래 있던 기능입니다). 이때 OpenAI가 글에서 중요한 용어를 찾아냅니다." } },
   { actor: "openai", who: { en: "OpenAI", ko: "OpenAI" },
     title: { en: "Explain them in context, at the right level", ko: "맥락과 학년에 맞게 설명하기" },
     body: { en: "Each explanation is grounded in the article, so a term is explained the way that text actually uses it. The selected grade level is included in the OpenAI prompt, so the explanation is tailored to that grade.",
