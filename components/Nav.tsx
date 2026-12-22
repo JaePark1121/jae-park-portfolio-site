@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useLang, useT } from "@/lib/i18n";
 
-const links: [string, string, string][] = [["qimeta", "QiMeta", "QiMeta"], ["notelearning", "NoteLearning", "NoteLearning"], ["moms", "MOMS Group", "MOMS Group"], ["contact", "Resume", "이력서"]];
+const links: [string, string, string][] = [["qimeta", "QiMeta", "QiMeta"], ["notelearning", "NoteLearning", "NoteLearning"], ["moms", "MOMS Group", "MOMS Group"], ["contact", "Contact", "연락처"]];
 
 function LangToggle() {
   const { lang, setLang } = useLang();

@@ -385,9 +385,9 @@ export default function QiMeta() {
     <Section id="qimeta" tone="wash" title={t("QiMeta: helping students see hard concepts", "QiMeta: 어려운 개념을 눈으로 이해하도록")} sub={t("Software Engineering Summer Associate · May–September 2025", "Software Engineering Summer Associate · 2025년 5월–9월")}>
       <Prose>
         <p>{t("QiMeta is an AI reading platform for students. When a student hits a hard term in an article, QiMeta explains it using the article's context. That feature, and the RAG behind it, already existed before I joined.",
-          "QiMeta는 학생들을 위한 AI 읽기 플랫폼입니다. 글을 읽다가 어려운 용어가 나오면, 그 글의 맥락을 바탕으로 용어를 설명해 줍니다. 이 기능과 그 뒤의 RAG는 제가 합류하기 전부터 있던 것입니다.")}</p>
+          "QiMeta는 학생들을 위한 AI 읽기 플랫폼입니다. 글을 읽다가 어려운 용어가 나오면, 그 글의 맥락을 바탕으로 용어를 설명해 줍니다. 여기까지가 제가 처음 Qimeta에 입사했을때 구현이 되어있었던 주축 기술이었습니다.")}</p>
         <p>{t("I kept noticing that text isn't always enough. Try explaining photosynthesis or the Pythagorean theorem without a picture. So I built a pipeline that decides how a concept is best explained, and can answer with text, an image or a scientific diagram. The company later integrated it into the real product.",
-          "그런데 글로 된 설명만으로는 부족할 때가 많다는 생각이 계속 들었습니다. 광합성이나 피타고라스 정리를 그림 없이 설명한다고 생각해 보면 바로 와닿습니다. 그래서 개념마다 어떤 방식이 가장 잘 맞는지 판단하고, 텍스트·이미지·과학 다이어그램으로 설명하는 파이프라인을 만들었습니다. 이후 회사에서 이 기능을 실제 서비스에 통합했습니다.")}</p>
+          "그런데 글로 된 설명만으로는 부족할 때가 많다는 생각이 계속 들었습니다. 광합성이나 피타고라스 정리를 그림 없이 설명한다고 생각해 보면 바로 와닿습니다. 그래서 개념마다 어떤 방식이 가장 잘 맞는지 판단하고, 텍스트·이미지·과학 다이어그램으로 설명하는 파이프라인을 만들었습니다. 이후 Qimeta에서 제가 구현한 이 기능을 기존 서비스에 통합하였습니다.")}</p>
         <p>{t("My internship had three parts:", "인턴십 동안 한 일은 크게 세 가지입니다.")}</p>
       </Prose>
       <ul className="mt-5 grid gap-3 md:grid-cols-3">

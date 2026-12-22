@@ -4,11 +4,9 @@
 export type Shot = { src: string; w: number; h: number; alt: string; caption: string };
 
 // Public links only. The NAVER application forbids personal contact details (email, phone, photo, address),
-// so the site intentionally has no email or phone. Env vars can override these defaults.
+// so the site intentionally has no email, phone, LinkedIn (it shows a photo and email) or resume. Env vars can override these defaults.
 const env = (v: string | undefined, d: string | null) => (v && v.trim() ? v.trim() : d);
 export const GITHUB = env(process.env.NEXT_PUBLIC_GITHUB_URL, "https://github.com/JaePark1121/Jae-Park-Portfolio")!;
-export const LINKEDIN = env(process.env.NEXT_PUBLIC_LINKEDIN_URL, "https://www.linkedin.com/in/jae-park-365359348/")!;
-export const RESUME = env(process.env.NEXT_PUBLIC_RESUME_URL, "/resume.pdf")!;
 // English-only PDF portfolio, built from pdf/portfolio.html with `npm run pdf`.
 export const PORTFOLIO_PDF = "/Jaeyoung_Park_Portfolio_EN.pdf";
 export const MOMS_REPO = env(process.env.NEXT_PUBLIC_MOMS_REPO_URL, "https://github.com/JaePark1121/MOMS-Website");
