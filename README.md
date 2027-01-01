@@ -22,7 +22,7 @@ Push to GitHub, import the repo at vercel.com/new (framework auto-detected), set
 
 ## Structure
 - `lib/content.ts`: every piece of copy in English and Korean side by side, screenshot metadata, and the Locust measurements. Edit facts here.
-- `components/Lang.tsx`: language provider. English is the default; the choice is saved in localStorage.
+- `lib/i18n.tsx`: language provider. English is the default; the choice is saved in localStorage.
 - `components/QiMeta.tsx`: overview table, Concept Canvas, PDF Chat (architecture + performance), teacher–student backend.
 - `components/Apps.tsx`: NoteLearning and MOMS Group. `components/Lightbox.tsx`: screenshot viewer with keyboard and focus handling.
 - `app/opengraph-image.tsx` and `app/icon.svg`: social preview image and favicon.
