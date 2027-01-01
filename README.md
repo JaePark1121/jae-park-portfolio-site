@@ -7,7 +7,7 @@ Next.js 14 (App Router) · React · TypeScript · Tailwind · Framer Motion · L
     npm run dev                  # http://localhost:3000
     npm run build && npm start   # production check
 
-The site deliberately shows no email, phone, photo, address, LinkedIn or resume (the NAVER application forbids personal information). The public links are GitHub repositories, with defaults in `lib/content.ts`.
+This branch is the general version of the site, with LinkedIn and `public/resume.pdf`. It deploys to its own Vercel project. Don't merge it into `main`: that is the NAVER version, which must not link to either. Defaults for the links are in `lib/content.ts`.
 
 ## PDF portfolio
 `public/Jaeyoung_Park_Portfolio_EN.pdf` (English, A4) is linked from the hero and footer as "Download Portfolio (PDF)". It's built from `pdf/portfolio.html`, a separate print layout that reuses the screenshots in `public/images`:
